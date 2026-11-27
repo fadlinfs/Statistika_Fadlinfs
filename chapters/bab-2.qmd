@@ -1,6 +1,6 @@
-## Hypothesis Testing
+# Hypothesis Testing
 
-### Logika Uji Hipotesis
+## Logika Uji Hipotesis
 
 | Pengadilan | Uji Hipotesis |
 |:-----------|:--------------|
@@ -14,7 +14,7 @@
 | Membebaskan orang bersalah | Kesalahan **Tipe II** |
 
 
-#### Ilustrasi: Apakah Mesin Pengisi Masih Tepat?
+### Ilustrasi: Apakah Mesin Pengisi Masih Tepat?
 
 Melanjutkan latihan Pertemuan 9: mesin kopi bubuk seharusnya mengisi rata-rata **250 gram** dengan $\sigma = 6$ gram. Sampel 36 kemasan menghasilkan $\bar{x} = 247{,}6$ gram. Apakah mesin perlu dikalibrasi, atau selisih 2,4 gram itu sekadar kebetulan sampling?
 
@@ -41,9 +41,9 @@ Jika mesin benar, rata-rata yang meleset **2,4 gram atau lebih** (ke arah mana p
 <center>──────────────────────────────────────</center>
 
 
-### Merumuskan Hipotesis
+## Merumuskan Hipotesis
 
-#### Hipotesis Nol dan Alternatif
+### Hipotesis Nol dan Alternatif
 
 |  | Hipotesis Nol ($H_0$) | Hipotesis Alternatif ($H_1$ atau $H_a$) |
 |:-----------|:--------------------------|:--------------------------|
@@ -54,7 +54,7 @@ Jika mesin benar, rata-rata yang meleset **2,4 gram atau lebih** (ke arah mana p
 > **Aturan penting:** hipotesis selalu dinyatakan tentang **parameter populasi** ($\mu$, $p$, $\sigma$), bukan statistik sampel. Menulis "$H_0: \bar{x} = 250$" adalah keliru, karena $\bar{x}$ sudah kita ketahui.
 
 
-#### Tiga Bentuk Hipotesis
+### Tiga Bentuk Hipotesis
 
 | Bentuk | $H_0$ | $H_1$ | Daerah penolakan | Contoh pertanyaan |
 |:-------|:------|:------|:-----------------|:------------------|
@@ -63,7 +63,7 @@ Jika mesin benar, rata-rata yang meleset **2,4 gram atau lebih** (ke arah mana p
 | **Satu arah kiri** | $\mu \ge \mu_0$ | $\mu < \mu_0$ | Ekor kiri | "Apakah umur baterai **kurang dari** klaim 20 jam?" |
 
 
-#### Menerjemahkan Kalimat Menjadi Hipotesis
+### Menerjemahkan Kalimat Menjadi Hipotesis
 
 | Kata kunci dalam klaim | Tanda di $H_1$ |
 |:-----------------------|:--------------:|
@@ -77,14 +77,14 @@ Jika mesin benar, rata-rata yang meleset **2,4 gram atau lebih** (ke arah mana p
 <center>──────────────────────────────────────</center>
 
 
-### Komponen Uji Hipotesis
+## Komponen Uji Hipotesis
 
-#### Tingkat Signifikansi ($\alpha$)
+### Tingkat Signifikansi ($\alpha$)
 
 $\alpha$ adalah **batas peluang kesalahan Tipe I** yang bersedia kita tanggung -- peluang menolak $H_0$ padahal $H_0$ benar. Nilai yang umum: $0{,}05$; $0{,}01$; atau $0{,}10$. $\alpha$ **ditetapkan sebelum** data dianalisis, berdasarkan seberapa mahal akibat kesalahan Tipe I.
 
 
-#### Statistik Uji
+### Statistik Uji
 
 Statistik uji mengukur **seberapa jauh** estimasi sampel dari nilai $H_0$, dalam satuan *standard error*:
 
@@ -98,7 +98,7 @@ z_hitung
 Rata-rata sampel berada 2.4 *standard error* di bawah nilai yang diklaim.
 
 
-#### Nilai Kritis dan Daerah Penolakan
+### Nilai Kritis dan Daerah Penolakan
 
 **Nilai kritis** adalah batas yang memisahkan daerah "tidak mengejutkan" dan daerah penolakan, ditentukan oleh $\alpha$ dan arah uji.
 
@@ -129,7 +129,7 @@ par(mfrow = c(1, 1))
 Daerah merah adalah **daerah penolakan**, luasnya $\alpha = 0{,}05$. Pada uji dua arah, $\alpha$ dibagi dua ke kedua ekor.
 
 
-#### P-Value
+### P-Value
 
 ***P-value*** adalah peluang memperoleh statistik uji **seekstrem atau lebih ekstrem** daripada yang teramati, **dengan asumsi $H_0$ benar**.
 
@@ -158,7 +158,7 @@ text(z_hitung, 0.12, labels = paste0("z = ", z_hitung), pos = 2)
 ```
 
 
-#### Keputusan: Dua Pendekatan yang Setara
+### Keputusan: Dua Pendekatan yang Setara
 
 | Pendekatan | Tolak $H_0$ jika | Contoh mesin kopi |
 |:-----------|:-----------------|:------------------|
@@ -181,7 +181,7 @@ Kedua pendekatan **selalu** memberi keputusan yang sama. Pendekatan *p-value* le
 
 
 
-#### Prosedur Lima Langkah
+### Prosedur Lima Langkah
 
 | Langkah | Isi |
 |:-------:|:----|
@@ -209,7 +209,7 @@ keputusan = ifelse(p <= alpha, "Tolak H0", "Gagal menolak H0"))
 ```
 
 
-#### Contoh 1 (Dua Arah): Mesin Pengisi Kopi
+### Contoh 1 (Dua Arah): Mesin Pengisi Kopi
 
 1. $H_0: \mu = 250$ gram (mesin tepat); $H_1: \mu \ne 250$ gram (mesin perlu dikalibrasi).
 
@@ -226,7 +226,7 @@ uji_z(xbar = 247.6, mu0 = 250, sigma = 6, n = 36, arah = "dua")
 5. **Kesimpulan:** pada taraf signifikansi 5%, terdapat bukti yang cukup bahwa rata-rata pengisian mesin berbeda dari 250 gram (data menunjukkan cenderung kurang). Mesin sebaiknya diperiksa dan dikalibrasi.
 
 
-#### Contoh 2 (Satu Arah Kanan): Klaim Waktu Pengiriman
+### Contoh 2 (Satu Arah Kanan): Klaim Waktu Pengiriman
 
 Sebuah layanan logistik mengklaim rata-rata waktu pengirimannya **paling lama** 48 jam. Asosiasi konsumen curiga waktunya lebih lama. Data historis menunjukkan $\sigma = 10$ jam. Sampel 50 pengiriman menghasilkan $\bar{x} = 50{,}1$ jam.
 
@@ -245,7 +245,7 @@ uji_z(xbar = 50.1, mu0 = 48, sigma = 10, n = 50, arah = "kanan")
 <center>──────────────────────────────────────</center>
 
 
-### Hubungan Uji Dua Arah dan Selang Kepercayaan
+## Hubungan Uji Dua Arah dan Selang Kepercayaan
 
 Uji dua arah dengan taraf $\alpha$ **setara** dengan memeriksa apakah $\mu_0$ berada di dalam selang kepercayaan $(1-\alpha) \times 100\%$:
 
@@ -268,9 +268,9 @@ round(ci, 3)
 <center>──────────────────────────────────────</center>
 
 
-### Kesalahan Tipe I, Tipe II, dan Power
+## Kesalahan Tipe I, Tipe II, dan Power
 
-#### Tabel Keputusan
+### Tabel Keputusan
 
 | Keputusan | $H_0$ benar | $H_0$ salah |
 |:----------|:------------|:------------|
@@ -285,7 +285,7 @@ round(ci, 3)
 | Uji A/B ($H_0$: desain baru tidak lebih baik) | Meluncurkan desain yang sebenarnya tidak lebih baik | Melewatkan desain yang sebenarnya lebih baik |
 
 
-#### Simulasi: Kesalahan Tipe I Terjadi Sekitar $\alpha$ dari Waktu
+### Simulasi: Kesalahan Tipe I Terjadi Sekitar $\alpha$ dari Waktu
 
 Jika mesin **benar-benar** tepat ($\mu = 250$) dan kita menguji $10.000$ sampel berbeda, berapa kali kita keliru menolak $H_0$?
 
@@ -307,7 +307,7 @@ abline(v = 0.05, col = "firebrick", lwd = 2)
 Ketika $H_0$ benar, *p-value* tersebar merata antara $0$ dan $1$; sekitar $5\%$ di antaranya jatuh di bawah $0{,}05$ murni karena kebetulan. Itulah makna $\alpha$.
 
 
-#### Simulasi: Kesalahan Tipe II dan Power
+### Simulasi: Kesalahan Tipe II dan Power
 
 Sekarang anggap mesin benar-benar mengisi rata-rata $248$ gram ($H_0$ salah). Seberapa sering uji kita mendeteksinya?
 
@@ -331,7 +331,7 @@ Beta_teori = round(1 - power_teori(248, 36), 4))
 Dengan $n = 36$, uji hanya mendeteksi selisih $2$ gram sekitar $52\%$ dari waktu; sekitar $48\%$ dari waktu mesin yang salah setel lolos (kesalahan Tipe II).
 
 
-#### Kurva Power: Faktor yang Memengaruhi
+### Kurva Power: Faktor yang Memengaruhi
 
 ```{r}
 mu_seq <- seq(245, 255, by = 0.05)
@@ -371,9 +371,9 @@ n_power(delta = 2, sigma = 6) # sampel agar selisih 2 gram terdeteksi dengan pow
 <center>──────────────────────────────────────</center>
 
 
-### Menafsirkan Hasil Uji dengan Bijak
+## Menafsirkan Hasil Uji dengan Bijak
 
-#### Signifikansi Statistik vs Signifikansi Praktis
+### Signifikansi Statistik vs Signifikansi Praktis
 
 Dengan sampel sangat besar, selisih yang **sangat kecil** pun menjadi “signifikan secara statistik”.
 
@@ -387,7 +387,7 @@ knitr::kable(rbind(
 Selisih $0{,}2$ gram per kemasan ($0{,}08\%$) kemungkinan **tidak penting** secara praktis, meskipun signifikan secara statistik pada $n = 100.000$. Karena itu, selalu laporkan **besar efek** (selisih dan selang kepercayaannya), bukan hanya *p-value*.
 
 
-#### Miskonsepsi tentang P-Value
+### Miskonsepsi tentang P-Value
 
 | Pernyataan | Benar/Salah | Penjelasan |
 |:-----------|:-----------:|:-----------|
@@ -399,7 +399,7 @@ Selisih $0{,}2$ gram per kemasan ($0{,}08\%$) kemungkinan **tidak penting** seca
 | "Jika $H_0$ benar, *p-value* kurang dari $0{,}05$ terjadi sekitar $5\%$ dari waktu." | **Benar** | Inilah makna $\alpha$ |
 
 
-#### Bahaya Uji Berganda (P-Hacking)
+### Bahaya Uji Berganda (P-Hacking)
 
 Jika kita menguji **banyak** hipotesis sekaligus – atau mencoba banyak cara analisis sampai ada yang “signifikan” – peluang setidaknya satu kesalahan Tipe I melonjak.
 
@@ -434,7 +434,7 @@ p.adjust(sort(p20)[1:3], method = "bonferroni", n = 20)
 <center>──────────────────────────────────────</center>
 
 
-### Studi Kasus Komprehensif: Kepatuhan Baku Mutu TSS
+## Studi Kasus Komprehensif: Kepatuhan Baku Mutu TSS
 
 **Konteks:** Sebuah perusahaan membuang air olahan ke sungai dengan baku mutu $TSS$ (misalnya) **$50 mg/L$** untuk rata-rata bulanan. Regulator mengambil $30$ sampel acak dalam sebulan. Dari pemantauan panjang, simpangan baku pengukuran diketahui $\sigma = 12 mg/L$.
 
@@ -445,7 +445,7 @@ round(c(n = length(tss), Mean = mean(tss), SD = sd(tss), Median = median(tss)), 
 ```
 
 
-#### Langkah 1: Merumuskan Hipotesis -- Siapa yang Menanggung Beban Pembuktian?
+### Langkah 1: Merumuskan Hipotesis -- Siapa yang Menanggung Beban Pembuktian?
 
 Ada dua cara merumuskan hipotesis, dan pilihannya **bukan sekadar teknis:**
 
@@ -455,7 +455,7 @@ Ada dua cara merumuskan hipotesis, dan pilihannya **bukan sekadar teknis:**
 | **B** (praduga melanggar) | $\mu \ge 50$ | $\mu < 50$ | Perusahaan harus membuktikan dirinya patuh |
 
 
-#### Langkah 2–4: Menjalankan Kedua Rumusan
+### Langkah 2–4: Menjalankan Kedua Rumusan
 
 ```{r}
 knitr::kable(rbind(
@@ -467,7 +467,7 @@ knitr::kable(rbind(
 ```
 
 
-#### Langkah 5: Konsekuensi Kesalahan
+### Langkah 5: Konsekuensi Kesalahan
 
 | Rumusan | Kesalahan Tipe I | Kesalahan Tipe II |
 |:-------:|:-----------------|:------------------|
@@ -483,7 +483,7 @@ round(c(Power_n30 = power_kanan(55, 50, 12, 30), Power_n60 = power_kanan(55, 50,
 ```
 
 
-#### Pertanyaan Diskusi dan Jawaban
+### Pertanyaan Diskusi dan Jawaban
 
 1. **Apa kesimpulan rumusan A?**
 
@@ -505,9 +505,9 @@ round(c(Power_n30 = power_kanan(55, 50, 12, 30), Power_n60 = power_kanan(55, 50,
 <center>──────────────────────────────────────</center>
 
 
-### Latihan Mandiri
+## Latihan Mandiri
 
-#### Latihan Utama: Umur Baterai Ponsel
+### Latihan Utama: Umur Baterai Ponsel
 
 **Konteks:** Produsen mengklaim baterai ponselnya bertahan **rata-rata $20$ jam** pemakaian normal. Lembaga konsumen menguji $40$ unit. Dari spesifikasi pengujian standar, $\sigma = 2{,}5$ jam.
 
@@ -518,14 +518,14 @@ round(c(n = length(umur), Mean = mean(umur), SD = sd(umur)), 3)
 ```
 
 
-##### Tugas 1: Rumuskan hipotesis
+#### Tugas 1: Rumuskan hipotesis
 
 Lembaga konsumen curiga umur baterai **kurang dari** yang diklaim.
 
 **Jawaban:** $H_0: \mu \ge 20$ jam (klaim benar); $H_1: \mu < 20$ jam (klaim berlebihan). Uji satu arah kiri.
 
 
-##### Tugas 2: Hitung statistik uji, nilai kritis, dan p-value (α = 0,05)
+#### Tugas 2: Hitung statistik uji, nilai kritis, dan p-value (α = 0,05)
 
 ```{r}
 hasil_lat <- uji_z(mean(umur), mu0 = 20, sigma = 2.5, n = 40, arah = "kiri")
@@ -533,12 +533,12 @@ hasil_lat
 ```
 
 
-##### Tugas 3: Ambil keputusan dan tuliskan kesimpulan dalam konteks
+#### Tugas 3: Ambil keputusan dan tuliskan kesimpulan dalam konteks
 
 **Jawaban:** statistik uji $z = -2{,}1251$ dengan *p-value* $0{,}01679$. Karena *p-value* kurang dari $0{,}05$, $H_0$ ditolak: terdapat bukti yang cukup bahwa rata-rata umur baterai kurang dari $20$ jam seperti yang diklaim.
 
 
-##### Tugas 4: Bagaimana keputusannya jika α = 0,01?
+#### Tugas 4: Bagaimana keputusannya jika α = 0,01?
 
 ```{r}
 uji_z(mean(umur), mu0 = 20, sigma = 2.5, n = 40, arah = "kiri", alpha = 0.01)
@@ -547,12 +547,12 @@ uji_z(mean(umur), mu0 = 20, sigma = 2.5, n = 40, arah = "kiri", alpha = 0.01)
 **Jawaban:** pada $\alpha = 0{,}01$ nilai kritisnya $-2{,}326$, sehingga keputusannya menjadi **gagal menolak $H_0$**. Keputusan dapat berubah menurut $\alpha$ -- itulah sebabnya $\alpha$ harus ditetapkan **sebelum** melihat data, dan *p-value* sebaiknya dilaporkan apa adanya agar pembaca dapat menilai sendiri kekuatan buktinya.
 
 
-##### Tugas 5: Jelaskan kesalahan Tipe I dan II dalam konteks ini
+#### Tugas 5: Jelaskan kesalahan Tipe I dan II dalam konteks ini
 
 **Jawaban:** **Tipe I** -- lembaga menyatakan klaim produsen berlebihan padahal baterai sebenarnya bertahan rata-rata $20$ jam (merugikan reputasi produsen). **Tipe II** -- lembaga menyatakan tidak ada bukti klaim berlebihan padahal baterai sebenarnya bertahan kurang dari $20$ jam (merugikan konsumen).
 
 
-##### Tugas 6 (Tantangan): *Power* dan ukuran sampel
+#### Tugas 6 (Tantangan): *Power* dan ukuran sampel
 
 Hitung *power* uji ini untuk mendeteksi umur sebenarnya $19$ jam, lalu tentukan $n$ agar *power*-nya $90\%$.
 
@@ -569,7 +569,7 @@ ceiling(((qnorm(0.95) + qnorm(0.90)) * 2.5 / 1)^2) # n satu arah, power 90%
 **Jawaban:** dengan 40 unit, selisih 1 jam terdeteksi sekitar 81% dari waktu. Untuk power 90% dibutuhkan sekitar 54 unit.
 
 
-#### Latihan Tambahan (Self-Check)
+### Latihan Tambahan (Self-Check)
 
 Kerjakan soal-soal berikut secara mandiri sebelum melihat kunci jawaban pada komentar kode.
 
@@ -618,7 +618,7 @@ Kerjakan soal-soal berikut secara mandiri sebelum melihat kunci jawaban pada kom
 <center>──────────────────────────────────────</center>
 
 
-### Kesalahan Umum dalam Uji Hipotesis
+## Kesalahan Umum dalam Uji Hipotesis
 
 1. **Menulis hipotesis tentang statistik sampel ($H_0: \bar{x} = 250$)** -- hipotesis selalu tentang parameter.
 
@@ -646,7 +646,7 @@ Kerjakan soal-soal berikut secara mandiri sebelum melihat kunci jawaban pada kom
 <center>──────────────────────────────────────</center>
 
 
-### Cheat Sheet: Fungsi R yang Digunakan
+## Cheat Sheet: Fungsi R yang Digunakan
 
 | Fungsi | Kegunaan |
 |:-------|:---------|
@@ -666,7 +666,7 @@ Kerjakan soal-soal berikut secara mandiri sebelum melihat kunci jawaban pada kom
 <center>──────────────────────────────────────</center>
 
 
-### Glosarium Istilah
+## Glosarium Istilah
 
 | Istilah | Definisi Singkat |
 |:--------|:-----------------|
@@ -693,7 +693,7 @@ Kerjakan soal-soal berikut secara mandiri sebelum melihat kunci jawaban pada kom
 <center>──────────────────────────────────────</center>
 
 
-### Rangkuman dan Kesimpulan
+## Rangkuman dan Kesimpulan
 
 1. **Logika uji hipotesis** sama dengan pengadilan: asumsikan $H_0$ benar, lalu nilai seberapa mengejutkan data; tolak $H_0$ hanya jika bukti kuat.
 
