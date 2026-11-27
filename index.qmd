@@ -1,51 +1,52 @@
 ---
-# title: "Kata Pengantar"
-author: "Bakti Siregar, M.Sc."
-description: "Deskripsi Singkat"
+# title: "Praktium Statistics"
+author: "Fadli Nafsin"
+description: "Introduction to Statistics "
 ---
 
 # Kata Pengantar {.unnumbered}
 
-Dengan mengucap syukur kepada Tuhan Yang Maha Esa, saya sangat senang dapat mempersembahkan eBook **"Quarto Template"** kepada para pembaca dan pengguna. eBook ini disusun sebagai panduan praktis untuk membantu mahasiswa, dosen, peneliti, serta praktisi dalam memanfaatkan Quarto sebagai salah satu perangkat untuk menyusun, mengelola, dan menerbitkan dokumen secara profesional.
+# KATA PENGANTAR
 
-Quarto merupakan perangkat *open-source scientific and technical publishing* yang memungkinkan pengguna mengintegrasikan teks, kode pemrograman, hasil analisis, visualisasi data, serta berbagai elemen pendukung lainnya ke dalam satu dokumen. Dengan Quarto, proses penulisan dan publikasi dapat dilakukan secara lebih terstruktur, reproducible, dan efisien dalam berbagai format keluaran, seperti HTML, PDF, Microsoft Word, serta format publikasi lainnya.
+Puji syukur ke hadirat Allah SWT atas segala rahmat, karunia, dan hidayah-Nya sehingga eBook yang berjudul **"Quarto Template"** ini dapat disusun dan diselesaikan dengan baik. eBook ini disusun sebagai salah satu bentuk dokumentasi pembelajaran sekaligus panduan dalam memahami dan memanfaatkan Quarto sebagai perangkat penulisan dan publikasi dokumen berbasis teknologi.
 
-Contoh sitasi: tuliskan `[@xie2015]` untuk merujuk entri `xie2015` di `references/book.bib`. Pada hasil render, sitasinya tampil seperti ini [@xie2015].
+Seiring dengan perkembangan teknologi informasi, kemampuan dalam mengolah, menyajikan, dan mendokumentasikan informasi secara terstruktur menjadi salah satu keterampilan yang penting, khususnya dalam bidang Sains Data. Quarto hadir sebagai salah satu perangkat *open-source scientific and technical publishing* yang memungkinkan pengguna menggabungkan teks, kode pemrograman, hasil analisis, visualisasi data, serta referensi ilmiah ke dalam satu dokumen yang terintegrasi.
 
-Melalui eBook ini, pembaca akan diperkenalkan pada penggunaan template Quarto, mulai dari pengenalan struktur proyek, pengaturan konfigurasi, penulisan dokumen menggunakan Markdown, integrasi kode pemrograman, pengelolaan referensi, hingga proses *rendering* menjadi dokumen yang siap digunakan dan dipublikasikan.
+Melalui eBook ini, pembaca diharapkan dapat memahami penggunaan Quarto, mulai dari pengenalan struktur proyek, pengaturan konfigurasi, penulisan dokumen menggunakan Markdown, integrasi kode pemrograman, pengelolaan referensi dan sitasi, hingga proses *rendering* ke dalam berbagai format keluaran, seperti HTML, PDF, dan Microsoft Word.
 
-Materi disusun secara bertahap agar mudah dipahami dan dipraktikkan, termasuk oleh pengguna yang baru pertama kali mengenal Quarto. Template dan contoh yang disajikan diharapkan dapat menjadi referensi dalam mengembangkan berbagai kebutuhan dokumentasi akademik, laporan penelitian, modul pembelajaran, buku elektronik, maupun publikasi berbasis data.
+Penyusunan eBook ini bertujuan untuk memberikan pemahaman praktis mengenai pemanfaatan Quarto, terutama bagi mahasiswa dan pengguna yang ingin mengembangkan kemampuan dalam menyusun laporan akademik, dokumentasi analisis data, karya ilmiah, maupun publikasi digital secara lebih sistematis dan profesional. Selain itu, contoh serta template yang disajikan diharapkan dapat membantu pembaca dalam menerapkan Quarto sesuai dengan kebutuhan masing-masing.
 
-Saya berharap eBook ini dapat memberikan manfaat nyata dalam mendukung peningkatan literasi digital, produktivitas akademik, dan penerapan praktik penulisan ilmiah yang modern. Lebih dari sekadar panduan teknis, eBook ini diharapkan dapat mendorong pembaca untuk mengeksplorasi berbagai kemampuan Quarto dan mengembangkan template sesuai dengan kebutuhan masing-masing.
+Saya menyadari bahwa dalam penyusunan eBook ini masih terdapat kekurangan, baik dari segi materi maupun penyajiannya. Oleh karena itu, kritik dan saran yang membangun sangat diharapkan sebagai bahan evaluasi dan penyempurnaan agar eBook ini dapat menjadi lebih baik di masa mendatang.
 
-Saya menyadari bahwa eBook ini masih memiliki ruang untuk penyempurnaan. Oleh karena itu, kritik, saran, dan masukan dari para pembaca sangat diharapkan sebagai bahan evaluasi untuk pengembangan edisi berikutnya.
+Akhir kata, saya berharap eBook **"Quarto Template"** ini dapat memberikan manfaat, menambah wawasan, serta menjadi referensi pembelajaran bagi pembaca dalam mengembangkan keterampilan di bidang teknologi, pemrograman, dan Sains Data. Semoga materi yang disajikan dapat diterapkan dan memberikan kontribusi positif bagi perkembangan pendidikan dan penguasaan teknologi digital.
 
-Akhir kata, semoga eBook ini dapat menjadi referensi yang bermanfaat dan memberikan kontribusi positif bagi dunia pendidikan, penelitian, dan pengembangan ilmu pengetahuan.
+**Selamat membaca dan semoga bermanfaat.**
 
-**Bakti Siregar, M.Sc.**  
+**Fadli Nafsin**  
 Penulis
 
 
 ## Penulis 
 
-![Foto Bakti Siregar, M.Sc.](images/author/Bakti.png){.author-portrait width=1.5in fig-align="right" fig-pos="H"}
+![Foto Fadli Nafsin](images/author/p01.jpg){.author-portrait width=1.5in fig-align="right" fig-pos="H"}
 
-**[Bakti Siregar, M.Sc., CDS](https://www.linkedin.com/in/dsciencelabs/)** bekerja sebagai Dosen di Prodi Sains Data Institut Teknologi Sains Bandung. Beliau adalah meraih gelar Magister-nya dari Departemen Matematika Terapan (Applied Mathematics) National Sun Yat Sen University, Taiwan. Selain mengajar beliau juga pernah bekerja sebagai **Data Scientist Freelance** di perusahaan-perusahaan ternama seperti [JNE](https://www.jne.co.id/id/beranda), [Samora Group](https://www.samoragroup.co.id/home/en), [Pertamina](https://www.pertamina.com/), dan saat ini masih aktif sebagai **Data Scientist Freelance** di [PT. Green City Traffic](PT. Green City Traffic). Beliau memiliki antusiasme khusus dalam mengerjakan proyek (mengajar) Big Data Analytics, Machine Learning, Optimisasi, dan Analisis Time Series di bidang keuangan dan investasi. Keahlian utama yang dimilikinya adalah bahasa pemrograman Statistik seperti R Studio dan Python. Beliau juga sudah terbiasa dalam mengaplikasikan sistem basis data MySQL/NoSQL untuk manajemen data, serta mahir dalam menggunakan tools Big Data seperti Spark dan Hadoop. Beberapa project beliau dapat dilihat di link berikut: [Rpubs](https://rpubs.com/dsciencelabs), [Github](https://github.com/dsciencelabs), [Website](https://dsciencelabs.github.io/web/index.html), dan [Kaggle](https://www.kaggle.com/baktisiregar/code). 
-
-
+**[Fadli Nafsin](https://www.linkedin.com/in/fadli-nafsin-59b1a843b/)** Menempuh pendidikan di bidang Sains Data di Institut Teknologi Sains Bandung (ITSB), dengan ketertarikan pada Data Science, Data Analytics, dan pengembangan solusi berbasis data. Memiliki semangat untuk terus belajar, bereksplorasi, dan mengembangkan kemampuan di dunia teknologi dan data.
 ## Ucapan Terima Kasih 
 
-Proses penulisan Tempate eBook ini tidak terlepas dari dukungan berbagai pihak. Saya ingin mengucapkan terima kasih kepada:
+## UCAPAN TERIMA KASIH
 
-* **Keluarga** yang selalu memberikan dukungan moral dan semangat tanpa henti.
-* **Rekan-rekan dan Kolaborator** yang telah memberikan masukan, saran, dan kritik yang konstruktif.
-* Institusi dan Organisasi, Khususnya **[ITSB](https://itsb.ac.id/)** yang telah menyediakan sumber daya dan fasilitas yang diperlukan selama proses penelitian dan penulisan.
+Proses penyusunan eBook **"Quarto Template"** ini tidak terlepas dari dukungan, bantuan, serta kontribusi berbagai pihak. Oleh karena itu, saya ingin menyampaikan rasa terima kasih dan penghargaan yang sebesar-besarnya kepada:
 
-Saya berharap Template eBook ini dapat menjadi referensi yang bermanfaat dan memberikan inspirasi serta pengetahuan baru bagi pembaca. Semoga Ebook ini dapat memenuhi ekspektasi dan kebutuhan para pembaca dan semoga ilmu yang disampaikan dapat bermanfaat bagi semua.
+- **Keluarga**, yang senantiasa memberikan doa, dukungan moral, motivasi, dan semangat selama proses penyusunan eBook ini.
+- **Khanza, Arum, Erin, Angelina, dan Wahyu**, yang telah menjadi rekan dalam proses pembelajaran serta memberikan dukungan, kerja sama, masukan, dan semangat selama penyusunan eBook ini.
+- **Rekan-rekan dan Kolaborator**, yang telah memberikan saran serta kritik membangun demi meningkatkan kualitas materi dan penyajian eBook ini.
+- **Institut Teknologi Sains Bandung (ITSB)**, sebagai institusi pendidikan yang telah memberikan kesempatan, fasilitas, serta lingkungan pembelajaran yang mendukung proses pengembangan pengetahuan dan keterampilan, khususnya dalam bidang Sains Data.
 
+Saya berharap eBook **"Quarto Template"** ini dapat memberikan manfaat sebagai sumber referensi dan panduan praktis bagi mahasiswa maupun pembaca yang ingin mempelajari serta memanfaatkan Quarto dalam penyusunan dokumen akademik dan publikasi berbasis data.
 
+Semoga eBook ini dapat menambah wawasan, memberikan inspirasi, serta menjadi salah satu sarana untuk meningkatkan pemahaman dan keterampilan dalam bidang teknologi dan Sains Data. Akhir kata, semoga segala ilmu dan informasi yang disampaikan di dalamnya dapat memberikan manfaat bagi seluruh pembaca.
 ## Masukan & Saran 
 
 Semua masukan dan tanggapan Anda sangat berarti bagi kami untuk memperbaiki Ebook Quarto Template ini kedepannya. Bagi para pembaca/pengguna yang ingin menyampaikan masukan dan tanggapan, dipersilahkan melalui kontak dibawah ini!
 
-**Email:** dsciencelabs@outlook.com
+**Email:** fadliinafsin@gmail.com
