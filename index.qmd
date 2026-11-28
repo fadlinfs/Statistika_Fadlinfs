@@ -46,7 +46,6 @@ Saya berharap eBook **"Quarto Template"** ini dapat memberikan manfaat sebagai s
 
 Semoga eBook ini dapat menambah wawasan, memberikan inspirasi, serta menjadi salah satu sarana untuk meningkatkan pemahaman dan keterampilan dalam bidang teknologi dan Sains Data. Akhir kata, semoga segala ilmu dan informasi yang disampaikan di dalamnya dapat memberikan manfaat bagi seluruh pembaca.
 
-
 ## Masukan & Saran 
 
 Semua masukan dan tanggapan Anda sangat berarti bagi kami untuk memperbaiki Ebook Quarto Template ini kedepannya. Bagi para pembaca/pengguna yang ingin menyampaikan masukan dan tanggapan, dipersilahkan melalui kontak dibawah ini!
