@@ -711,3 +711,10 @@ Kerjakan soal-soal berikut secara mandiri sebelum melihat kunci jawaban pada kom
 
 
 <center>──────────────────────────────────────</center>
+
+## Interpretasi Bab 2 – Pengujian Hipotesis
+Pengujian hipotesis merupakan metode statistika yang digunakan untuk menentukan apakah suatu dugaan mengenai populasi didukung oleh bukti dari data sampel. Proses ini melibatkan perumusan hipotesis nol (H₀) dan hipotesis alternatif (H₁), penentuan tingkat signifikansi, serta perhitungan statistik uji dan p-value.
+
+Keputusan pengujian ditentukan berdasarkan perbandingan p-value dengan tingkat signifikansi (α). Jika p-value lebih kecil dari α, maka H₀ ditolak. Sebaliknya, jika p-value lebih besar dari α, maka H₀ gagal ditolak. Pengujian ini juga perlu mempertimbangkan kemungkinan kesalahan tipe I dan tipe II agar keputusan yang dihasilkan lebih tepat.
+
+Kesimpulan: Pengujian hipotesis membantu peneliti mengambil keputusan secara objektif berdasarkan bukti statistik. Dengan demikian, suatu dugaan dapat dievaluasi secara sistematis untuk mengetahui apakah terdapat perbedaan atau pengaruh yang signifikan dalam populasi.

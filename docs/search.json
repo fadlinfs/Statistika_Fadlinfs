@@ -210,6 +210,16 @@
     ]
   },
   {
+    "objectID": "chapters/bab-1.html#interpretasi-bab-1-distribusi-sampling",
+    "href": "chapters/bab-1.html#interpretasi-bab-1-distribusi-sampling",
+    "title": "1  Distribusi Sampling",
+    "section": "1.17 Interpretasi Bab 1 – Distribusi Sampling",
+    "text": "1.17 Interpretasi Bab 1 – Distribusi Sampling\nDistribusi sampling merupakan konsep statistika yang menjelaskan penyebaran nilai statistik sampel yang diperoleh dari pengambilan sampel berulang pada suatu populasi. Berdasarkan materi yang dipelajari, semakin besar ukuran sampel, semakin kecil nilai standard error sehingga estimasi terhadap parameter populasi menjadi lebih akurat dan stabil.\nMelalui konsep Central Limit Theorem, diketahui bahwa distribusi rata-rata sampel akan cenderung mendekati distribusi normal apabila ukuran sampel cukup besar. Selain itu, estimasi dan selang kepercayaan digunakan untuk memperkirakan nilai parameter populasi berdasarkan data sampel dengan tingkat kepercayaan tertentu.\nKesimpulan: Distribusi sampling berperan penting dalam statistika inferensial karena membantu peneliti memperkirakan karakteristik populasi berdasarkan sampel. Ketepatan estimasi dipengaruhi oleh ukuran sampel, standard error, dan metode pengambilan sampel yang digunakan.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Distribusi Sampling</span>"
+    ]
+  },
+  {
     "objectID": "chapters/bab-2.html",
     "href": "chapters/bab-2.html",
     "title": "2  Hypothesis Testing",
@@ -335,6 +345,16 @@
     "title": "2  Hypothesis Testing",
     "section": "2.12 Rangkuman dan Kesimpulan",
     "text": "2.12 Rangkuman dan Kesimpulan\n\nLogika uji hipotesis sama dengan pengadilan: asumsikan \\(H_0\\) benar, lalu nilai seberapa mengejutkan data; tolak \\(H_0\\) hanya jika bukti kuat.\nHipotesis dinyatakan tentang parameter; \\(H_0\\) selalu memuat kesamaan; arah uji ditentukan dari pertanyaan penelitian sebelum melihat data.\nStatistik uji mengukur jarak estimasi dari \\(H_0\\) dalam satuan \\(SE\\). Keputusan dapat diambil dengan nilai kritis atau p-value – keduanya setara.\nP-value adalah peluang hasil seekstrem ini jika \\(H_0\\) benar – bukan peluang \\(H_0\\) benar.\nKesalahan Tipe I (\\(\\alpha\\)) dan Tipe II (\\(\\beta\\)) saling tarik-menarik; hanya sampel lebih besar yang dapat mengurangi keduanya sekaligus. Rancang studi dengan power memadai.\nSignifikan secara statistik belum tentu penting secara praktis; laporkan besar efek dan selang kepercayaan, dan waspadai uji berganda.\n\n\nJembatan ke sesi berikutnya: hari ini kita memakai uji \\(z\\) dengan \\(\\sigma\\) diketahui sebagai kendaraan untuk memahami konsep. Pertemuan 11 membahas situasi yang jauh lebih sering dijumpai – \\(\\sigma\\) tidak diketahui – dengan uji \\(t\\) satu sampel, dua sampel independen, dan berpasangan, beserta uji \\(z\\) dua sampel.\n\n\n──────────────────────────────────────",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Hypothesis Testing</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/bab-2.html#interpretasi-bab-2-pengujian-hipotesis",
+    "href": "chapters/bab-2.html#interpretasi-bab-2-pengujian-hipotesis",
+    "title": "2  Hypothesis Testing",
+    "section": "2.13 Interpretasi Bab 2 – Pengujian Hipotesis",
+    "text": "2.13 Interpretasi Bab 2 – Pengujian Hipotesis\nPengujian hipotesis merupakan metode statistika yang digunakan untuk menentukan apakah suatu dugaan mengenai populasi didukung oleh bukti dari data sampel. Proses ini melibatkan perumusan hipotesis nol (H₀) dan hipotesis alternatif (H₁), penentuan tingkat signifikansi, serta perhitungan statistik uji dan p-value.\nKeputusan pengujian ditentukan berdasarkan perbandingan p-value dengan tingkat signifikansi (α). Jika p-value lebih kecil dari α, maka H₀ ditolak. Sebaliknya, jika p-value lebih besar dari α, maka H₀ gagal ditolak. Pengujian ini juga perlu mempertimbangkan kemungkinan kesalahan tipe I dan tipe II agar keputusan yang dihasilkan lebih tepat.\nKesimpulan: Pengujian hipotesis membantu peneliti mengambil keputusan secara objektif berdasarkan bukti statistik. Dengan demikian, suatu dugaan dapat dievaluasi secara sistematis untuk mengetahui apakah terdapat perbedaan atau pengaruh yang signifikan dalam populasi.",
     "crumbs": [
       "<span class='chapter-number'>2</span>  <span class='chapter-title'>Hypothesis Testing</span>"
     ]

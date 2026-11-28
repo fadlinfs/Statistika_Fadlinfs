@@ -848,3 +848,9 @@ Materi ini merangkum topik distribusi sampling dan estimasi (*sampling distribut
 * Efron, B., & Tibshirani, R. J. (1993). *An Introduction to the Bootstrap*. Chapman & Hall.
 * Dokumentasi resmi R: `?pnorm`, `?qnorm`, `?qt`, `?t.test`, `?replicate` (dapat diakses langsung di R/RStudio).
 
+## Interpretasi Bab 1 – Distribusi Sampling
+Distribusi sampling merupakan konsep statistika yang menjelaskan penyebaran nilai statistik sampel yang diperoleh dari pengambilan sampel berulang pada suatu populasi. Berdasarkan materi yang dipelajari, semakin besar ukuran sampel, semakin kecil nilai standard error sehingga estimasi terhadap parameter populasi menjadi lebih akurat dan stabil.
+
+Melalui konsep Central Limit Theorem, diketahui bahwa distribusi rata-rata sampel akan cenderung mendekati distribusi normal apabila ukuran sampel cukup besar. Selain itu, estimasi dan selang kepercayaan digunakan untuk memperkirakan nilai parameter populasi berdasarkan data sampel dengan tingkat kepercayaan tertentu.
+
+Kesimpulan: Distribusi sampling berperan penting dalam statistika inferensial karena membantu peneliti memperkirakan karakteristik populasi berdasarkan sampel. Ketepatan estimasi dipengaruhi oleh ukuran sampel, standard error, dan metode pengambilan sampel yang digunakan.
