@@ -1,4 +1,4 @@
-## Uji 
+## Uji z Dan Uji t 
 
 ## Memilih Uji yang Tepat
 
@@ -22,6 +22,8 @@ Tentukan jenis uji berdasarkan jumlah kelompok, hubungan antar data, dan pengeta
 
 **Catatan:** Dalam praktik, uji t menjadi pilihan utama ketika σ populasi tidak diketahui. Uji z digunakan ketika σ diketahui atau ukuran sampel sangat besar.
 
+**Interpretasi pemilihan uji:** Pemilihan uji harus mengikuti rancangan penelitian, bukan hanya melihat besar-kecilnya jumlah sampel. Uji satu sampel digunakan saat satu rata-rata dibandingkan dengan nilai acuan. Uji dua sampel independen digunakan untuk dua kelompok yang anggotanya berbeda, sedangkan uji berpasangan digunakan ketika dua pengukuran berasal dari subjek yang sama. Pengetahuan tentang simpangan baku populasi juga menentukan penggunaan uji z atau uji t. Jika simpangan baku populasi tidak diketahui, uji t umumnya lebih tepat.
+
 ## Uji z
 
 ### Uji z Satu Sampel
@@ -44,6 +46,15 @@ berat <- round(rnorm(36, mean = 247.8, sd = 6), 1)
 hasil_z1 <- uji_z1(berat, mu0 = 250, sigma = 6)
 round(hasil_z1, 4)
 ```
+
+**Interpretasi:**
+
+Data terdiri dari 36 pengamatan (n = 36). Nilai rata-rata sampel menunjukkan gambaran berat rata-rata dari seluruh objek yang diamati. Pengujian z digunakan untuk mengetahui apakah rata-rata sampel berbeda secara signifikan dari nilai acuan 250, dengan asumsi simpangan baku populasi sebesar 6 telah diketahui.
+
+Nilai z menunjukkan seberapa jauh rata-rata sampel dari nilai acuan dalam satuan standard error. P-value kemudian digunakan untuk menentukan apakah perbedaan tersebut signifikan secara statistik. Jika p-value lebih kecil dari 0,05, maka H0 ditolak.
+
+
+**Interpretasi hasil uji z satu sampel:** Output menampilkan rata-rata sampel, nilai z, dan p-value. Rata-rata sampel menggambarkan pusat data dari 36 pengamatan. Nilai z menyatakan jarak rata-rata sampel terhadap nilai acuan 250 dalam satuan standard error. Karena pengujian pada kode menggunakan arah dua sisi, p-value menilai kemungkinan memperoleh perbedaan setidaknya sebesar yang diamati ke arah mana pun jika H0 benar. Bandingkan p-value dengan α = 0,05: jika p-value < 0,05, H0 ditolak; jika p-value ≥ 0,05, H0 gagal ditolak. Keputusan ini tidak menyatakan bahwa H0 pasti benar.
 
 ### Uji z Dua Sampel
 
@@ -81,7 +92,19 @@ boxplot(list(Bandung = bandung, Surabaya = surabaya),
         ylab = "Nilai belanja (Rp)", las = 1)
 ```
 
-**Interpretasi:** Perhatikan p-value dan interval kepercayaan. Jika p-value > 0,05, bukti belum cukup untuk menyatakan rata-rata kedua kota berbeda.
+**Catatan metode:** Fungsi `uji_z2()` menggunakan `sd(x1)` dan `sd(x2)` sebagai nilai bawaan untuk simpangan baku. Artinya, simpangan baku pada contoh ini dihitung dari sampel, bukan diketahui dari populasi. Secara teori, kondisi tersebut lebih sesuai dianalisis dengan uji t dua sampel, terutama uji Welch. Fungsi z ini tetap dapat dipakai untuk memperlihatkan bentuk perhitungan z, tetapi hasilnya perlu dipahami sebagai pendekatan pembelajaran.
+
+**Interpretasi:**
+
+Jumlah pengamatan di Bandung sebanyak 420 data, sedangkan Surabaya sebanyak 380 data. Perbedaan jumlah sampel ini menunjukkan bahwa kedua kelompok memiliki ukuran sampel yang tidak sama. Rata-rata dan simpangan baku digunakan untuk menggambarkan karakteristik nilai belanja pada masing-masing kota.
+
+Nilai selisih rata-rata menunjukkan arah dan besarnya perbedaan antara Bandung dan Surabaya. Jika selisih bernilai positif, rata-rata Bandung lebih tinggi. Sebaliknya, jika bernilai negatif, rata-rata Surabaya lebih tinggi.
+
+Standard error menggambarkan tingkat ketidakpastian estimasi selisih rata-rata. Interval kepercayaan 95% menunjukkan rentang perkiraan selisih rata-rata populasi. Apabila interval tersebut mencakup angka nol, perbedaan rata-rata belum dapat dinyatakan signifikan pada taraf 5%.
+
+
+
+**Interpretasi keseluruhan bagian uji z:** Uji z mengukur seberapa jauh statistik sampel dari nilai yang dinyatakan dalam hipotesis nol dengan menggunakan distribusi normal baku. Pada uji satu sampel, fokusnya adalah perbandingan satu rata-rata dengan nilai acuan. Pada uji dua sampel, fokusnya adalah selisih dua rata-rata. Selain p-value, arah selisih dan interval kepercayaan perlu diperhatikan agar hasil tidak hanya dinilai signifikan atau tidak, tetapi juga diketahui arah serta rentang perbedaannya.
 
 ## Distribusi t dan Asumsinya
 
@@ -111,6 +134,8 @@ legend("topright",
        lty = 1:4, lwd = 2, bty = "n")
 ```
 
+**Interpretasi tabel nilai kritis:** Derajat bebas (df) menentukan bentuk distribusi t. Ketika df kecil, nilai kritis t lebih besar karena ketidakpastian estimasi simpangan baku masih relatif tinggi. Ketika df meningkat, nilai kritis t semakin mendekati nilai kritis normal, yaitu sekitar 1,96 untuk pengujian dua sisi dengan α = 0,05. Kolom peluang menunjukkan bahwa menggunakan batas 1,96 pada distribusi t dengan df kecil tidak selalu menghasilkan peluang kesalahan sebesar 5%.
+
 ### Asumsi Uji t
 
 | Asumsi | Arti | Cara memeriksa |
@@ -124,6 +149,8 @@ legend("topright",
 | n < 15 | Data sebaiknya kira-kira normal dan tanpa outlier |
 | 15 ≤ n < 40 | Sedikit menceng masih dapat diterima, tanpa outlier ekstrem |
 | n ≥ 40 | Umumnya lebih aman karena CLT |
+
+**Interpretasi asumsi uji t:** Independensi berkaitan dengan cara data dikumpulkan dan tidak dapat dipastikan hanya dari grafik. Normalitas perlu dinilai pada data atau selisih pasangan yang dianalisis, terutama ketika ukuran sampel kecil. Asumsi kesamaan varians terutama diperlukan pada uji t pooled; jika varians kedua kelompok diragukan sama, uji Welch merupakan pilihan yang lebih aman. Batas ukuran sampel pada tabel merupakan pedoman praktis, bukan aturan mutlak.
 
 ### QQ-Plot: Memeriksa Normalitas
 
@@ -145,6 +172,8 @@ par(mfrow = c(1, 1))
 
 Titik yang mengikuti garis menunjukkan data mendekati normal. Pola melengkung dapat menunjukkan kemencengan, sedangkan titik yang jauh dari garis dapat menunjukkan outlier.
 
+**Interpretasi QQ-Plot:** Pada data yang mendekati normal, titik-titik cenderung mengikuti garis diagonal. Pola melengkung atau penyimpangan sistematis dapat menunjukkan kemencengan atau perbedaan pada bagian ekor distribusi. Titik yang jauh dari pola umum dapat mengindikasikan pencilan. Grafik ini membantu pemeriksaan visual, tetapi keputusan tidak sebaiknya hanya bergantung pada satu grafik; pertimbangkan juga histogram, ukuran sampel, dan konteks data.
+
 ## Uji t Satu Sampel
 
 Contoh: target rata-rata waktu penyelesaian tiket adalah paling lama 24 jam. Apakah rata-rata waktu melebihi 24 jam?
@@ -160,6 +189,8 @@ knitr::kable(data.frame(
 
 Hipotesis: H0: μ ≤ 24 jam; H1: μ > 24 jam; α = 0,05.
 
+**Interpretasi contoh uji t satu sampel:** Tujuan analisis adalah menilai apakah rata-rata waktu penyelesaian tiket lebih dari 24 jam. Karena simpangan baku populasi tidak diberikan dan hanya satu sampel yang diamati, uji t satu sampel digunakan. Hipotesis alternatif berarah kanan karena pertanyaannya secara khusus menilai apakah rata-rata melebihi target, bukan sekadar berbeda dari target.
+
 ### Pemeriksaan Data dan Normalitas
 
 ```{r}
@@ -170,6 +201,8 @@ qqnorm(tiket, pch = 16, main = "QQ-Plot Waktu Tiket")
 qqline(tiket, col = "red", lwd = 2)
 par(mfrow = c(1, 1))
 ```
+
+**Interpretasi pemeriksaan data:** Histogram memperlihatkan bentuk sebaran waktu penyelesaian, sedangkan QQ-Plot membandingkan kuantil data dengan kuantil distribusi normal. Perhatikan apakah sebaran relatif simetris dan apakah terdapat pencilan yang sangat jauh. Pemeriksaan ini penting karena ukuran sampel hanya 18, sehingga penyimpangan ekstrem dari normalitas dapat memengaruhi hasil uji t.
 
 ### Perhitungan Manual dan Uji t
 
@@ -197,6 +230,8 @@ t.test(tiket)$conf.int
 
 **Kesimpulan:** Jika p-value < 0,05, H0 ditolak. Berdasarkan data contoh, rata-rata waktu penyelesaian tiket secara signifikan melebihi target 24 jam.
 
+**Interpretasi hasil uji t satu sampel:** Perhitungan manual menghasilkan statistik t, derajat bebas sebesar n − 1, nilai kritis, dan p-value. Hasil `t.test()` seharusnya konsisten dengan perhitungan manual, dengan kemungkinan perbedaan kecil akibat pembulatan. Karena hipotesis alternatifnya `greater`, keputusan didasarkan pada p-value satu sisi. Jika p-value < 0,05, terdapat bukti statistik bahwa rata-rata waktu penyelesaian melebihi 24 jam. Interval kepercayaan dari `t.test(tiket)$conf.int` merupakan interval dua sisi 95%, sehingga tidak sama dengan batas kepercayaan satu sisi pada hasil pengujian `alternative = "greater"`.
+
 ## Uji t Dua Sampel Independen
 
 Uji ini membandingkan rata-rata dua kelompok berbeda yang tidak berpasangan.
@@ -209,6 +244,8 @@ Uji ini membandingkan rata-rata dua kelompok berbeda yang tidak berpasangan.
 | Derajat bebas | n1 + n2 - 2 | Rumus Welch-Satterthwaite |
 | Fungsi R | `t.test(x, y, var.equal = TRUE)` | `t.test(x, y)` |
 | Rekomendasi | Jika asumsi varians sama masuk akal | Pilihan bawaan yang lebih aman |
+
+**Interpretasi pooled dan Welch:** Kedua metode membandingkan rata-rata dua kelompok independen. Uji pooled menggabungkan informasi varians dengan asumsi varians populasi kedua kelompok sama. Uji Welch tidak mensyaratkan kesamaan varians dan menyesuaikan derajat bebasnya. Karena kesamaan varians tidak selalu dapat dipastikan, Welch sering menjadi pilihan awal yang lebih aman.
 
 ### Contoh Uji A/B Waktu Checkout
 
@@ -239,6 +276,8 @@ stripchart(list(desain_A, desain_B), add = TRUE,
 
 Hipotesis: H0: μA = μB; H1: μA ≠ μB; α = 0,05.
 
+**Interpretasi ringkasan dan boxplot:** Tabel menunjukkan jumlah pengamatan, rata-rata, simpangan baku, dan median waktu checkout pada masing-masing desain. Rata-rata menggambarkan waktu checkout secara keseluruhan, sedangkan median membantu melihat nilai tengah tanpa terlalu dipengaruhi nilai ekstrem. Boxplot dan titik pengamatan memperlihatkan sebaran, rentang, serta kemungkinan pencilan. Jika pusat sebaran desain B lebih rendah daripada desain A, hal tersebut mengarah pada waktu checkout yang lebih singkat pada desain B; kepastian statistiknya tetap ditentukan melalui uji hipotesis.
+
 #### Perhitungan Manual Welch
 
 ```{r}
@@ -258,6 +297,8 @@ data.frame(
 )
 ```
 
+**Interpretasi perhitungan manual Welch:** Selisih rata-rata dihitung sebagai rata-rata desain A dikurangi rata-rata desain B. Karena itu, selisih positif berarti waktu checkout desain A lebih lama daripada desain B. Standard error mengukur ketidakpastian selisih rata-rata, sedangkan statistik t membandingkan selisih tersebut dengan standard error. P-value dua sisi menguji apakah terdapat perbedaan rata-rata tanpa menetapkan arah sebelumnya.
+
 #### Dengan t.test()
 
 ```{r}
@@ -266,6 +307,8 @@ hasil_pooled <- t.test(desain_A, desain_B, var.equal = TRUE)
 hasil_welch
 hasil_pooled
 ```
+
+**Interpretasi keluaran `t.test()`:** Hasil Welch menjadi acuan utama karena tidak memerlukan asumsi varians sama. Hasil pooled dapat dibandingkan untuk melihat apakah kesimpulan berubah ketika asumsi varians sama diterapkan. Perhatikan p-value dan interval kepercayaan selisih rata-rata. Jika interval mencakup nol, data belum memberikan bukti perbedaan pada taraf 5%. Nilai p yang kecil menunjukkan bukti statistik, bukan ukuran seberapa besar atau penting perbedaannya.
 
 #### Besar Efek Cohen's d
 
@@ -288,6 +331,8 @@ d_checkout
 | 0,8 atau lebih | Besar |
 
 **Kesimpulan:** Bandingkan p-value dengan 0,05. Pada data contoh, desain baru memiliki rata-rata waktu checkout lebih rendah daripada desain lama.
+
+**Interpretasi Cohen's d:** Cohen's d menyatakan selisih rata-rata dalam satuan simpangan baku gabungan. Nilai positif pada perhitungan ini berarti rata-rata waktu desain A lebih tinggi daripada desain B, sedangkan nilai negatif berarti sebaliknya. Nilai absolut d sekitar 0,2, 0,5, dan 0,8 sering disebut sebagai efek kecil, sedang, dan besar. Batas tersebut hanya pedoman umum; makna praktis tetap bergantung pada konteks waktu checkout.
 
 ### Simulasi Mengapa Welch Lebih Aman
 
@@ -317,9 +362,13 @@ abline(h = 0.05, lty = 2, lwd = 2, col = "red")
 legend("topright", "Batas alpha = 0,05", lty = 2, col = "red", bty = "n")
 ```
 
+**Interpretasi simulasi kesalahan Tipe I:** Simulasi membangkitkan dua kelompok yang sebenarnya memiliki rata-rata populasi sama, tetapi ukuran sampel dan variansnya berbeda. Proporsi penolakan H0 selama 5.000 pengulangan memperkirakan tingkat kesalahan Tipe I. Metode yang proporsinya lebih dekat dengan 0,05 lebih sesuai dengan taraf signifikansi yang ditetapkan pada kondisi simulasi ini. Angka hasil simulasi dapat sedikit berubah jika seed atau jumlah pengulangan diubah. Simulasi ini memperlihatkan mengapa asumsi varians sama pada uji pooled perlu diperhatikan.
+
 ## Uji t Berpasangan
 
 Uji berpasangan digunakan ketika dua pengukuran berasal dari subjek yang sama. Analisis dilakukan pada selisih setiap pasangan.
+
+**Interpretasi uji t dua sampel independen:** Uji ini digunakan ketika anggota kelompok A dan B berbeda serta tidak memiliki pasangan alami. Pada contoh checkout, waktu dari desain lama dan desain baru dibandingkan sebagai dua kelompok independen. Pemilihan Welch mengurangi ketergantungan pada asumsi bahwa kedua kelompok mempunyai varians yang sama.
 
 ### Contoh Skor Sebelum dan Sesudah Pelatihan
 
@@ -364,6 +413,8 @@ hasil_paired <- t.test(
 hasil_paired
 ```
 
+**Interpretasi data berpasangan:** Setiap baris menghubungkan skor sebelum dan sesudah dari karyawan yang sama. Nilai selisih dihitung sebagai skor sesudah dikurangi skor sebelum; selisih positif berarti skor meningkat. Rata-rata selisih menunjukkan perubahan rata-rata, sedangkan simpangan baku selisih menggambarkan variasi perubahan antar-karyawan. Grafik garis membantu melihat arah perubahan setiap karyawan, sementara histogram menunjukkan sebaran nilai selisih. Normalitas yang relevan untuk uji t berpasangan adalah normalitas nilai selisih, bukan keharusan bahwa data sebelum dan sesudah masing-masing normal secara terpisah.
+
 ### Mengapa Pasangan Penting?
 
 ```{r}
@@ -381,6 +432,8 @@ knitr::kable(perbandingan, digits = 4,
 ```
 
 Data berpasangan mengurangi variasi antarindividu dan berfokus pada perubahan setiap orang. Jangan menggunakan uji berpasangan jika tidak ada hubungan alami antara observasi.
+
+**Interpretasi hasil uji t berpasangan:** Uji `paired = TRUE` menguji rata-rata selisih sesudah − sebelum. Karena hipotesis alternatif menyatakan peningkatan, p-value satu sisi digunakan untuk menilai apakah rata-rata selisih lebih besar dari nol. Jika p-value < 0,05, terdapat bukti bahwa skor setelah pelatihan lebih tinggi. Kesimpulan ini berlaku pada data yang dianalisis dan tidak otomatis membuktikan bahwa pelatihan menjadi satu-satunya penyebab peningkatan.
 
 ## Menafsirkan dan Melaporkan Hasil
 
@@ -413,6 +466,12 @@ Contoh kalimat laporan:
 
 "Uji t Welch menunjukkan waktu checkout desain baru lebih cepat daripada desain lama. Hasil dilaporkan dengan nilai t, derajat bebas, p-value, selisih rata-rata, interval kepercayaan 95%, dan Cohen's d."
 
+**Interpretasi perbandingan berpasangan dan independen:** Analisis berpasangan mempertahankan hubungan antara dua skor milik orang yang sama dan menguji perubahan dalam diri setiap karyawan. Analisis independen mengabaikan pasangan tersebut dan memperlakukan kedua kumpulan skor seolah-olah berasal dari orang berbeda. Karena struktur data sebenarnya berpasangan, hasil independen tidak tepat dijadikan dasar kesimpulan. Perbedaan statistik dan p-value pada tabel memperlihatkan bahwa pilihan rancangan uji dapat memengaruhi hasil.
+
+**Interpretasi anatomi output `t.test()`:** Statistik t menunjukkan jarak estimasi dari nilai hipotesis nol dalam satuan standard error. Derajat bebas menentukan distribusi acuan. P-value adalah peluang memperoleh statistik uji setidaknya seekstrem hasil pengamatan dengan menganggap H0 benar; p-value bukan peluang bahwa H0 benar. Interval kepercayaan memberikan rentang nilai parameter yang masih masuk akal berdasarkan data dan metode yang digunakan. `sample estimates` menampilkan estimasi rata-rata atau selisih rata-rata yang diuji.
+
+**Interpretasi format pelaporan:** Laporan yang baik tidak hanya menyebutkan bahwa hasil signifikan atau tidak signifikan. Sertakan jenis uji, arah perbedaan, statistik t, derajat bebas, p-value, interval kepercayaan, dan ukuran efek jika tersedia. Jelaskan juga makna hasil dalam konteks penelitian, misalnya berapa detik perbedaan waktu checkout, bukan hanya menyajikan angka statistik.
+
 ## Studi Kasus: Evaluasi Program Pelatihan Analitik
 
 ```{r}
@@ -436,6 +495,8 @@ knitr::kable(ringkasan_kasus, digits = 2,
              caption = "Rata-rata pre-test, post-test, dan gain")
 ```
 
+**Interpretasi ringkasan studi kasus:** Tabel membandingkan rata-rata pre-test, post-test, dan gain (post-test dikurangi pre-test) pada peserta luring dan daring. Rata-rata pre-test menggambarkan kemampuan awal, post-test menggambarkan hasil setelah program, dan gain menunjukkan perubahan skor. Perbandingan gain membantu melihat perbedaan peningkatan antarkelompok, tetapi tidak dengan sendirinya menghilangkan seluruh kemungkinan faktor perancu.
+
 ### Pertanyaan 1: Apakah Rata-rata Post-test Mencapai 70?
 
 H0: μ ≤ 70; H1: μ > 70.
@@ -452,6 +513,8 @@ hist(kasus$post, col = "skyblue",
 abline(v = 70, col = "red", lwd = 2, lty = 2)
 ```
 
+**Interpretasi pertanyaan 1:** Uji t satu sampel membandingkan rata-rata post-test seluruh peserta dengan nilai acuan 70. Histogram menunjukkan distribusi nilai dan garis vertikal merah menandai batas 70. Jika p-value uji satu sisi lebih kecil dari 0,05, terdapat bukti bahwa rata-rata post-test melebihi 70. Jika tidak, data belum cukup mendukung klaim bahwa rata-rata melampaui 70; hal ini bukan bukti bahwa rata-ratanya pasti sama dengan 70.
+
 ### Pertanyaan 2: Apakah Pelatihan Meningkatkan Skor?
 
 H0: μd ≤ 0; H1: μd > 0.
@@ -467,6 +530,8 @@ boxplot(kasus$gain, horizontal = TRUE, col = "lightgreen",
         main = "Distribusi Kenaikan Skor",
         xlab = "Kenaikan skor (post-test - pre-test)")
 ```
+
+**Interpretasi pertanyaan 2:** Uji t berpasangan membandingkan nilai post-test dan pre-test dari peserta yang sama. Selisih positif menunjukkan peningkatan nilai. Boxplot gain memperlihatkan pusat dan penyebaran perubahan skor. P-value satu sisi dari uji berpasangan digunakan untuk menilai apakah rata-rata peningkatan lebih besar dari nol.
 
 ### Pertanyaan 3: Apakah Kenaikan Berbeda antara Luring dan Daring?
 
@@ -491,6 +556,8 @@ stripchart(list(gain_lur, gain_dar), add = TRUE,
            pch = 16, col = "darkgray")
 ```
 
+**Interpretasi pertanyaan 3:** Uji Welch membandingkan gain peserta luring dengan gain peserta daring karena kedua kelompok terdiri dari orang yang berbeda. Selisih rata-rata gain yang positif berarti rata-rata peningkatan kelompok luring lebih tinggi daripada daring. P-value dua sisi menilai apakah terdapat perbedaan rata-rata gain. Boxplot membantu membandingkan median, rentang, dan variasi gain, tetapi keputusan signifikansi tetap mengacu pada hasil uji.
+
 ### Tabel Ringkasan Tiga Pertanyaan
 
 ```{r}
@@ -512,6 +579,8 @@ knitr::kable(tabel_q, digits = 4,
 ```
 
 **Pembahasan:** Pertanyaan pertama membandingkan satu kelompok dengan angka acuan. Pertanyaan kedua membandingkan dua pengukuran pada orang yang sama. Pertanyaan ketiga membandingkan dua kelompok peserta yang berbeda. Penggunaan gain membantu memperhitungkan perbedaan skor awal, tetapi kesimpulan sebab-akibat tetap memerlukan desain penelitian yang baik.
+
+**Interpretasi tabel ringkasan tiga pertanyaan:** Ketiga pertanyaan memakai uji yang berbeda karena tujuan dan struktur datanya berbeda. Pertanyaan pertama menggunakan uji t satu sampel karena post-test dibandingkan dengan angka acuan 70. Pertanyaan kedua menggunakan uji t berpasangan karena pre-test dan post-test berasal dari peserta yang sama. Pertanyaan ketiga menggunakan uji t independen Welch karena gain dua kelompok peserta yang berbeda dibandingkan. Nilai p-value pada setiap baris harus ditafsirkan sesuai hipotesis dan arah pengujian masing-masing.
 
 ## Latihan Mandiri
 
@@ -554,6 +623,8 @@ qqline(sleep_wide$selisih, col = "red", lwd = 2)
 
 **Jawaban:** Uji yang tepat adalah uji t berpasangan. Pada data ini, uji berpasangan menghasilkan p-value sekitar 0,0028, sedangkan analisis independen yang keliru menghasilkan sekitar 0,0794.
 
+**Interpretasi Latihan A:** Dataset `sleep` mencatat tambahan jam tidur pada pasien yang sama setelah menerima dua obat. Karena dua nilai berasal dari pasien yang sama, uji t berpasangan merupakan analisis yang sesuai. Perbedaan p-value antara metode berpasangan dan independen terjadi karena metode independen mengabaikan keterkaitan dua pengukuran dari pasien yang sama. QQ-Plot selisih digunakan untuk menilai apakah distribusi perbedaan kedua obat cukup mendekati normal.
+
 ### Latihan B: Dataset ToothGrowth (Uji t Independen)
 
 #### Tugas 4: Bandingkan OJ dan VC pada Dosis 0,5 mg/hari
@@ -593,6 +664,8 @@ stripchart(len ~ supp, data = tg, add = TRUE,
 
 **Kesimpulan:** Pada dosis 0,5 mg/hari, rata-rata panjang odontoblas kelompok OJ lebih tinggi daripada VC. Hasil uji Welch pada materi menunjukkan t sekitar 3,17 dan p-value sekitar 0,0064.
 
+**Interpretasi hasil ToothGrowth:** Tabel ringkasan membandingkan jumlah data, rata-rata, dan simpangan baku panjang odontoblas pada kelompok OJ dan VC untuk dosis 0,5. Rata-rata kelompok OJ lebih tinggi pada data contoh. Uji Welch menguji apakah perbedaan rata-rata kedua kelompok dapat dibedakan secara statistik. Boxplot memperlihatkan perbandingan sebaran dan kemungkinan pencilan. P-value yang lebih kecil dari 0,05 menjadi bukti adanya perbedaan rata-rata, sedangkan Cohen's d membantu menggambarkan besar perbedaannya. Tanda Cohen's d mengikuti urutan OJ dikurangi VC.
+
 #### Tugas 5: Kesimpulan Lengkap
 
 Laporkan rata-rata masing-masing kelompok, statistik t, df, p-value, interval kepercayaan, dan Cohen's d. P-value yang lebih kecil dari 0,05 menunjukkan perbedaan rata-rata yang signifikan.
@@ -609,6 +682,8 @@ hasil_vc2
 
 **Jawaban:** Berdasarkan materi, p-value sekitar 0,4716. Belum ada bukti bahwa rata-rata kelompok VC dosis 2 mg/hari berbeda dari 25.
 
+**Interpretasi tugas 5:** Pelaporan perlu menyertakan statistik deskriptif kedua kelompok, hasil uji Welch, interval kepercayaan selisih rata-rata, serta Cohen's d. Dengan demikian, pembaca dapat mengetahui arah perbedaan, ketidakpastian estimasi, signifikansi statistik, dan besar efek. Signifikansi statistik tidak selalu berarti perbedaannya penting secara praktis.
+
 ### Latihan Tambahan (Self-Check)
 
 #### Soal A: Menentukan Uji yang Tepat
@@ -619,6 +694,8 @@ hasil_vc2
 | Tekanan darah sebelum dan sesudah terapi pada pasien yang sama | Uji t berpasangan |
 | Rata-rata isi botol dibanding 600 ml, σ mesin diketahui 4 ml | Uji z satu sampel |
 | TSS hulu dan hilir pada 20 hari yang sama | Uji t berpasangan |
+
+**Interpretasi uji t satu sampel VC dosis 2:** Pengujian membandingkan rata-rata panjang odontoblas kelompok VC pada dosis 2 dengan nilai acuan 25. P-value sekitar 0,4716 lebih besar dari 0,05, sehingga H0 gagal ditolak. Artinya, data belum memberikan bukti yang cukup bahwa rata-rata berbeda dari 25. Hasil ini tidak membuktikan bahwa rata-rata populasi tepat sama dengan 25.
 
 #### Soal B: Uji Manual
 
@@ -634,6 +711,8 @@ data.frame(
 
 **Jawaban:** p-value sekitar 0,064. Karena lebih besar dari 0,05, H0 tidak ditolak.
 
+**Interpretasi pemilihan uji pada Soal A:** Gaji lulusan dua universitas dibandingkan pada dua kelompok orang yang berbeda, sehingga digunakan uji t independen Welch. Tekanan darah sebelum dan sesudah terapi berasal dari pasien yang sama, sehingga digunakan uji t berpasangan. Isi botol dibandingkan dengan satu nilai acuan dan simpangan baku populasi diketahui, sehingga digunakan uji z satu sampel. Pengukuran TSS hulu dan hilir pada hari yang sama merupakan pasangan berdasarkan hari, sehingga digunakan uji t berpasangan.
+
 #### Soal C: Uji t Pooled dan Cohen's d
 
 ```{r}
@@ -647,11 +726,35 @@ data.frame(sp = sp, t = t_C, df = df_C,
            p_value = p_C, cohens_d = d_C)
 ```
 
+**Interpretasi Soal B:** Nilai p-value sekitar 0,064 lebih besar daripada taraf signifikansi 0,05. Oleh karena itu, H0 gagal ditolak. Data belum memberikan bukti yang cukup bahwa rata-rata berbeda dari 100. Keputusan ini tidak berarti H0 terbukti benar; hasil dapat dipengaruhi ukuran sampel, variasi data, dan besar perbedaan yang diamati.
+
 #### Soal D: Kesalahan Analisis Kafein
 
 Data peserta yang sama diuji dengan dan tanpa kafein, sehingga seharusnya memakai `t.test(kafein, tanpa, paired = TRUE)`. Gagal menolak H0 bukan bukti bahwa kafein sama sekali tidak berpengaruh. Periksa juga interval kepercayaan, besar efek, dan urutan perlakuan.
 
+**Interpretasi Soal C:** Simpangan baku gabungan (sp) digunakan karena perhitungan menerapkan uji t pooled dengan asumsi varians populasi sama. Statistik t menunjukkan selisih rata-rata 5 dibandingkan standard error selisih tersebut. P-value dua sisi menentukan apakah perbedaan cukup kuat secara statistik pada taraf 5%. Cohen's d menyatakan selisih rata-rata dalam satuan simpangan baku gabungan; tanda positif menunjukkan rata-rata kelompok pertama lebih tinggi daripada kelompok kedua.
+
 ## Kesalahan Umum dalam Uji z dan Uji t
 
-1. Menganalisis data berpasangan sebagai independen.
-2. Menganali
+1. Menganalisis data berpasangan sebagai data independen, padahal dua pengukuran berasal dari subjek yang sama.
+2. Menggunakan uji z ketika simpangan baku populasi tidak diketahui tanpa menjelaskan pendekatan yang digunakan.
+3. Menganggap semua uji t dua sampel harus menggunakan asumsi varians sama. Uji Welch dapat digunakan ketika kesamaan varians tidak dapat dipastikan.
+4. Memilih uji hanya berdasarkan jumlah sampel tanpa mempertimbangkan rancangan penelitian dan hubungan antarobservasi.
+5. Mengabaikan pencilan dan bentuk distribusi, terutama ketika ukuran sampel kecil.
+6. Mengartikan p-value sebagai peluang bahwa H0 benar. P-value dihitung dengan mengasumsikan H0 benar.
+7. Menyimpulkan bahwa H0 terbukti benar ketika p-value lebih besar dari 0,05. Istilah yang tepat adalah gagal menolak H0.
+8. Hanya melaporkan signifikan atau tidak signifikan tanpa menyebutkan arah perbedaan, interval kepercayaan, dan ukuran efek.
+9. Menganggap hasil signifikan secara statistik selalu penting secara praktis.
+10. Menarik kesimpulan sebab-akibat hanya dari perbedaan rata-rata, tanpa mempertimbangkan rancangan penelitian dan faktor lain yang mungkin memengaruhi hasil.
+
+## Interpretasi Keseluruhan Bab 3
+
+Materi ini menunjukkan bahwa uji z dan uji t digunakan untuk menarik kesimpulan mengenai rata-rata populasi berdasarkan data sampel. Langkah pertama sebelum melakukan pengujian adalah memahami pertanyaan penelitian dan rancangan pengumpulan data. Uji satu sampel digunakan ketika rata-rata satu kelompok dibandingkan dengan nilai acuan. Uji dua sampel independen digunakan ketika dua kelompok yang berbeda dibandingkan, sedangkan uji t berpasangan digunakan ketika dua pengukuran berasal dari subjek yang sama.
+
+Uji z digunakan ketika simpangan baku populasi diketahui, sedangkan uji t umumnya digunakan ketika simpangan baku populasi tidak diketahui dan harus diperkirakan dari sampel. Pada uji t dua sampel independen, metode Welch lebih fleksibel karena tidak mengharuskan varians kedua populasi sama. Sementara itu, pada uji t berpasangan, analisis dilakukan terhadap selisih setiap pasangan pengamatan sehingga hubungan antar-pengukuran tetap diperhitungkan.
+
+Hasil pengujian perlu dibaca melalui statistik uji, derajat bebas, p-value, dan interval kepercayaan. P-value yang lebih kecil daripada taraf signifikansi 0,05 menjadi dasar untuk menolak H0. Sebaliknya, jika p-value sama dengan atau lebih besar dari 0,05, keputusan yang tepat adalah gagal menolak H0. Keputusan tersebut tidak membuktikan bahwa H0 benar, tetapi menunjukkan bahwa bukti dari sampel belum cukup kuat untuk menolaknya.
+
+Selain signifikansi statistik, arah dan besar perbedaan juga perlu diperhatikan. Selisih rata-rata menjelaskan kelompok mana yang memiliki rata-rata lebih tinggi, interval kepercayaan menunjukkan rentang nilai parameter yang masih masuk akal berdasarkan data, sedangkan ukuran efek seperti Cohen's d membantu menggambarkan besarnya perbedaan dalam satuan simpangan baku. Grafik seperti histogram, boxplot, dan QQ-Plot mendukung pemeriksaan pola data serta asumsi pengujian.
+
+Dengan demikian, kesimpulan yang baik tidak hanya bergantung pada nilai p-value. Peneliti perlu memilih metode yang sesuai, memeriksa asumsi, memahami konteks data, dan melaporkan hasil secara lengkap. Penggunaan uji z dan uji t secara tepat membantu menghasilkan interpretasi yang lebih objektif serta menghindari kesimpulan yang berlebihan.

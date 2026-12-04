@@ -8,7 +8,7 @@
 
 <meta name="description" content="Deskripsi singkat tentang buku">
 
-<title>3&nbsp; Uji – Praktikum Statistik</title>
+<title>3&nbsp; Uji z Dan Uji t – Praktikum Statistik</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -128,7 +128,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alihkan bilah sisi" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Jalur"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/bab-3.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Uji</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Jalur"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/bab-3.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Uji z Dan Uji t</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Mencari" onclick="window.quartoOpenSearch();">
@@ -179,7 +179,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/bab-3.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Uji</span></span></a>
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Uji z Dan Uji t</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -250,6 +250,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#latihan-tambahan-self-check" id="toc-latihan-tambahan-self-check" class="nav-link" data-scroll-target="#latihan-tambahan-self-check"><span class="header-section-number">3.9.4</span> Latihan Tambahan (Self-Check)</a></li>
   </ul></li>
   <li><a href="#kesalahan-umum-dalam-uji-z-dan-uji-t" id="toc-kesalahan-umum-dalam-uji-z-dan-uji-t" class="nav-link" data-scroll-target="#kesalahan-umum-dalam-uji-z-dan-uji-t"><span class="header-section-number">3.10</span> Kesalahan Umum dalam Uji z dan Uji t</a></li>
+  <li><a href="#interpretasi-keseluruhan-bab-3" id="toc-interpretasi-keseluruhan-bab-3" class="nav-link" data-scroll-target="#interpretasi-keseluruhan-bab-3"><span class="header-section-number">3.11</span> Interpretasi Keseluruhan Bab 3</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/fadlinfs/Statistika_Fadlinfs.git/edit/main/chapters/bab-3.qmd" class="toc-action"><i class="bi bi-github"></i>Sunting laman ini</a></li><li><a href="https://github.com/fadlinfs/Statistika_Fadlinfs.git/issues/new" class="toc-action"><i class="bi empty"></i>Laporkan isu</a></li></ul></div></nav>
     </div>
@@ -258,7 +259,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Uji</span></h1>
+<h1 class="title"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Uji z Dan Uji t</span></h1>
 </div>
 
 
@@ -346,6 +347,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 <p><strong>Catatan:</strong> Dalam praktik, uji t menjadi pilihan utama ketika σ populasi tidak diketahui. Uji z digunakan ketika σ diketahui atau ukuran sampel sangat besar.</p>
+<p><strong>Interpretasi pemilihan uji:</strong> Pemilihan uji harus mengikuti rancangan penelitian, bukan hanya melihat besar-kecilnya jumlah sampel. Uji satu sampel digunakan saat satu rata-rata dibandingkan dengan nilai acuan. Uji dua sampel independen digunakan untuk dua kelompok yang anggotanya berbeda, sedangkan uji berpasangan digunakan ketika dua pengukuran berasal dari subjek yang sama. Pengetahuan tentang simpangan baku populasi juga menentukan penggunaan uji z atau uji t. Jika simpangan baku populasi tidak diketahui, uji t umumnya lebih tepat.</p>
 </section>
 </section>
 <section id="uji-z" class="level2" data-number="3.2">
@@ -373,6 +375,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
    245.9639     -4.0361      0.0001 </code></pre>
 </div>
 </div>
+<p><strong>Interpretasi:</strong></p>
+<p>Data terdiri dari 36 pengamatan (n = 36). Nilai rata-rata sampel menunjukkan gambaran berat rata-rata dari seluruh objek yang diamati. Pengujian z digunakan untuk mengetahui apakah rata-rata sampel berbeda secara signifikan dari nilai acuan 250, dengan asumsi simpangan baku populasi sebesar 6 telah diketahui.</p>
+<p>Nilai z menunjukkan seberapa jauh rata-rata sampel dari nilai acuan dalam satuan standard error. P-value kemudian digunakan untuk menentukan apakah perbedaan tersebut signifikan secara statistik. Jika p-value lebih kecil dari 0,05, maka H0 ditolak.</p>
+<p><strong>Interpretasi hasil uji z satu sampel:</strong> Output menampilkan rata-rata sampel, nilai z, dan p-value. Rata-rata sampel menggambarkan pusat data dari 36 pengamatan. Nilai z menyatakan jarak rata-rata sampel terhadap nilai acuan 250 dalam satuan standard error. Karena pengujian pada kode menggunakan arah dua sisi, p-value menilai kemungkinan memperoleh perbedaan setidaknya sebesar yang diamati ke arah mana pun jika H0 benar. Bandingkan p-value dengan α = 0,05: jika p-value &lt; 0,05, H0 ditolak; jika p-value ≥ 0,05, H0 gagal ditolak. Keputusan ini tidak menyatakan bahwa H0 pasti benar.</p>
 </section>
 <section id="uji-z-dua-sampel" class="level3" data-number="3.2.2">
 <h3 data-number="3.2.2" class="anchored" data-anchor-id="uji-z-dua-sampel"><span class="header-section-number">3.2.2</span> Uji z Dua Sampel</h3>
@@ -423,7 +429,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<p><strong>Interpretasi:</strong> Perhatikan p-value dan interval kepercayaan. Jika p-value &gt; 0,05, bukti belum cukup untuk menyatakan rata-rata kedua kota berbeda.</p>
+<p><strong>Catatan metode:</strong> Fungsi <code>uji_z2()</code> menggunakan <code>sd(x1)</code> dan <code>sd(x2)</code> sebagai nilai bawaan untuk simpangan baku. Artinya, simpangan baku pada contoh ini dihitung dari sampel, bukan diketahui dari populasi. Secara teori, kondisi tersebut lebih sesuai dianalisis dengan uji t dua sampel, terutama uji Welch. Fungsi z ini tetap dapat dipakai untuk memperlihatkan bentuk perhitungan z, tetapi hasilnya perlu dipahami sebagai pendekatan pembelajaran.</p>
+<p><strong>Interpretasi:</strong></p>
+<p>Jumlah pengamatan di Bandung sebanyak 420 data, sedangkan Surabaya sebanyak 380 data. Perbedaan jumlah sampel ini menunjukkan bahwa kedua kelompok memiliki ukuran sampel yang tidak sama. Rata-rata dan simpangan baku digunakan untuk menggambarkan karakteristik nilai belanja pada masing-masing kota.</p>
+<p>Nilai selisih rata-rata menunjukkan arah dan besarnya perbedaan antara Bandung dan Surabaya. Jika selisih bernilai positif, rata-rata Bandung lebih tinggi. Sebaliknya, jika bernilai negatif, rata-rata Surabaya lebih tinggi.</p>
+<p>Standard error menggambarkan tingkat ketidakpastian estimasi selisih rata-rata. Interval kepercayaan 95% menunjukkan rentang perkiraan selisih rata-rata populasi. Apabila interval tersebut mencakup angka nol, perbedaan rata-rata belum dapat dinyatakan signifikan pada taraf 5%.</p>
+<p><strong>Interpretasi keseluruhan bagian uji z:</strong> Uji z mengukur seberapa jauh statistik sampel dari nilai yang dinyatakan dalam hipotesis nol dengan menggunakan distribusi normal baku. Pada uji satu sampel, fokusnya adalah perbandingan satu rata-rata dengan nilai acuan. Pada uji dua sampel, fokusnya adalah selisih dua rata-rata. Selain p-value, arah selisih dan interval kepercayaan perlu diperhatikan agar hasil tidak hanya dinilai signifikan atau tidak, tetapi juga diketahui arah serta rentang perbedaannya.</p>
 </section>
 </section>
 <section id="distribusi-t-dan-asumsinya" class="level2" data-number="3.3">
@@ -497,6 +508,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
+<p><strong>Interpretasi tabel nilai kritis:</strong> Derajat bebas (df) menentukan bentuk distribusi t. Ketika df kecil, nilai kritis t lebih besar karena ketidakpastian estimasi simpangan baku masih relatif tinggi. Ketika df meningkat, nilai kritis t semakin mendekati nilai kritis normal, yaitu sekitar 1,96 untuk pengujian dua sisi dengan α = 0,05. Kolom peluang menunjukkan bahwa menggunakan batas 1,96 pada distribusi t dengan df kecil tidak selalu menghasilkan peluang kesalahan sebesar 5%.</p>
 </section>
 <section id="asumsi-uji-t" class="level3" data-number="3.3.2">
 <h3 data-number="3.3.2" class="anchored" data-anchor-id="asumsi-uji-t"><span class="header-section-number">3.3.2</span> Asumsi Uji t</h3>
@@ -557,6 +569,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 </tbody>
 </table>
+<p><strong>Interpretasi asumsi uji t:</strong> Independensi berkaitan dengan cara data dikumpulkan dan tidak dapat dipastikan hanya dari grafik. Normalitas perlu dinilai pada data atau selisih pasangan yang dianalisis, terutama ketika ukuran sampel kecil. Asumsi kesamaan varians terutama diperlukan pada uji t pooled; jika varians kedua kelompok diragukan sama, uji Welch merupakan pilihan yang lebih aman. Batas ukuran sampel pada tabel merupakan pedoman praktis, bukan aturan mutlak.</p>
 </section>
 <section id="qq-plot-memeriksa-normalitas" class="level3" data-number="3.3.3">
 <h3 data-number="3.3.3" class="anchored" data-anchor-id="qq-plot-memeriksa-normalitas"><span class="header-section-number">3.3.3</span> QQ-Plot: Memeriksa Normalitas</h3>
@@ -583,6 +596,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>))</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Titik yang mengikuti garis menunjukkan data mendekati normal. Pola melengkung dapat menunjukkan kemencengan, sedangkan titik yang jauh dari garis dapat menunjukkan outlier.</p>
+<p><strong>Interpretasi QQ-Plot:</strong> Pada data yang mendekati normal, titik-titik cenderung mengikuti garis diagonal. Pola melengkung atau penyimpangan sistematis dapat menunjukkan kemencengan atau perbedaan pada bagian ekor distribusi. Titik yang jauh dari pola umum dapat mengindikasikan pencilan. Grafik ini membantu pemeriksaan visual, tetapi keputusan tidak sebaiknya hanya bergantung pada satu grafik; pertimbangkan juga histogram, ukuran sampel, dan konteks data.</p>
 </section>
 </section>
 <section id="uji-t-satu-sampel" class="level2" data-number="3.4">
@@ -616,6 +630,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Hipotesis: H0: μ ≤ 24 jam; H1: μ &gt; 24 jam; α = 0,05.</p>
+<p><strong>Interpretasi contoh uji t satu sampel:</strong> Tujuan analisis adalah menilai apakah rata-rata waktu penyelesaian tiket lebih dari 24 jam. Karena simpangan baku populasi tidak diberikan dan hanya satu sampel yang diamati, uji t satu sampel digunakan. Hipotesis alternatif berarah kanan karena pertanyaannya secara khusus menilai apakah rata-rata melebihi target, bukan sekadar berbeda dari target.</p>
 <section id="pemeriksaan-data-dan-normalitas" class="level3" data-number="3.4.1">
 <h3 data-number="3.4.1" class="anchored" data-anchor-id="pemeriksaan-data-dan-normalitas"><span class="header-section-number">3.4.1</span> Pemeriksaan Data dan Normalitas</h3>
 <div class="cell">
@@ -633,6 +648,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>))</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<p><strong>Interpretasi pemeriksaan data:</strong> Histogram memperlihatkan bentuk sebaran waktu penyelesaian, sedangkan QQ-Plot membandingkan kuantil data dengan kuantil distribusi normal. Perhatikan apakah sebaran relatif simetris dan apakah terdapat pencilan yang sangat jauh. Pemeriksaan ini penting karena ukuran sampel hanya 18, sehingga penyimpangan ekstrem dari normalitas dapat memengaruhi hasil uji t.</p>
 </section>
 <section id="perhitungan-manual-dan-uji-t" class="level3" data-number="3.4.2">
 <h3 data-number="3.4.2" class="anchored" data-anchor-id="perhitungan-manual-dan-uji-t"><span class="header-section-number">3.4.2</span> Perhitungan Manual dan Uji t</h3>
@@ -678,6 +694,7 @@ attr(,"conf.level")
 </div>
 </div>
 <p><strong>Kesimpulan:</strong> Jika p-value &lt; 0,05, H0 ditolak. Berdasarkan data contoh, rata-rata waktu penyelesaian tiket secara signifikan melebihi target 24 jam.</p>
+<p><strong>Interpretasi hasil uji t satu sampel:</strong> Perhitungan manual menghasilkan statistik t, derajat bebas sebesar n − 1, nilai kritis, dan p-value. Hasil <code>t.test()</code> seharusnya konsisten dengan perhitungan manual, dengan kemungkinan perbedaan kecil akibat pembulatan. Karena hipotesis alternatifnya <code>greater</code>, keputusan didasarkan pada p-value satu sisi. Jika p-value &lt; 0,05, terdapat bukti statistik bahwa rata-rata waktu penyelesaian melebihi 24 jam. Interval kepercayaan dari <code>t.test(tiket)$conf.int</code> merupakan interval dua sisi 95%, sehingga tidak sama dengan batas kepercayaan satu sisi pada hasil pengujian <code>alternative = "greater"</code>.</p>
 </section>
 </section>
 <section id="uji-t-dua-sampel-independen" class="level2" data-number="3.5">
@@ -721,6 +738,7 @@ attr(,"conf.level")
 </tr>
 </tbody>
 </table>
+<p><strong>Interpretasi pooled dan Welch:</strong> Kedua metode membandingkan rata-rata dua kelompok independen. Uji pooled menggabungkan informasi varians dengan asumsi varians populasi kedua kelompok sama. Uji Welch tidak mensyaratkan kesamaan varians dan menyesuaikan derajat bebasnya. Karena kesamaan varians tidak selalu dapat dipastikan, Welch sering menjadi pilihan awal yang lebih aman.</p>
 </section>
 <section id="contoh-uji-ab-waktu-checkout" class="level3" data-number="3.5.2">
 <h3 data-number="3.5.2" class="anchored" data-anchor-id="contoh-uji-ab-waktu-checkout"><span class="header-section-number">3.5.2</span> Contoh Uji A/B Waktu Checkout</h3>
@@ -785,6 +803,7 @@ attr(,"conf.level")
 </div>
 </div>
 <p>Hipotesis: H0: μA = μB; H1: μA ≠ μB; α = 0,05.</p>
+<p><strong>Interpretasi ringkasan dan boxplot:</strong> Tabel menunjukkan jumlah pengamatan, rata-rata, simpangan baku, dan median waktu checkout pada masing-masing desain. Rata-rata menggambarkan waktu checkout secara keseluruhan, sedangkan median membantu melihat nilai tengah tanpa terlalu dipengaruhi nilai ekstrem. Boxplot dan titik pengamatan memperlihatkan sebaran, rentang, serta kemungkinan pencilan. Jika pusat sebaran desain B lebih rendah daripada desain A, hal tersebut mengarah pada waktu checkout yang lebih singkat pada desain B; kepastian statistiknya tetap ditentukan melalui uji hipotesis.</p>
 <section id="perhitungan-manual-welch" class="level4">
 <h4 class="anchored" data-anchor-id="perhitungan-manual-welch">Perhitungan Manual Welch</h4>
 <div class="cell">
@@ -807,6 +826,7 @@ attr(,"conf.level")
 1     7.671429 3.424663 2.240053 45.77805 0.02998521</code></pre>
 </div>
 </div>
+<p><strong>Interpretasi perhitungan manual Welch:</strong> Selisih rata-rata dihitung sebagai rata-rata desain A dikurangi rata-rata desain B. Karena itu, selisih positif berarti waktu checkout desain A lebih lama daripada desain B. Standard error mengukur ketidakpastian selisih rata-rata, sedangkan statistik t membandingkan selisih tersebut dengan standard error. P-value dua sisi menguji apakah terdapat perbedaan rata-rata tanpa menetapkan arah sebelumnya.</p>
 </section>
 <section id="dengan-t.test" class="level4">
 <h4 class="anchored" data-anchor-id="dengan-t.test">Dengan t.test()</h4>
@@ -842,6 +862,7 @@ mean of x mean of y
  73.49643  65.82500 </code></pre>
 </div>
 </div>
+<p><strong>Interpretasi keluaran <code>t.test()</code>:</strong> Hasil Welch menjadi acuan utama karena tidak memerlukan asumsi varians sama. Hasil pooled dapat dibandingkan untuk melihat apakah kesimpulan berubah ketika asumsi varians sama diterapkan. Perhatikan p-value dan interval kepercayaan selisih rata-rata. Jika interval mencakup nol, data belum memberikan bukti perbedaan pada taraf 5%. Nilai p yang kecil menunjukkan bukti statistik, bukan ukuran seberapa besar atau penting perbedaannya.</p>
 </section>
 <section id="besar-efek-cohens-d" class="level4">
 <h4 class="anchored" data-anchor-id="besar-efek-cohens-d">Besar Efek Cohen’s d</h4>
@@ -882,6 +903,7 @@ mean of x mean of y
 </tbody>
 </table>
 <p><strong>Kesimpulan:</strong> Bandingkan p-value dengan 0,05. Pada data contoh, desain baru memiliki rata-rata waktu checkout lebih rendah daripada desain lama.</p>
+<p><strong>Interpretasi Cohen’s d:</strong> Cohen’s d menyatakan selisih rata-rata dalam satuan simpangan baku gabungan. Nilai positif pada perhitungan ini berarti rata-rata waktu desain A lebih tinggi daripada desain B, sedangkan nilai negatif berarti sebaliknya. Nilai absolut d sekitar 0,2, 0,5, dan 0,8 sering disebut sebagai efek kecil, sedang, dan besar. Batas tersebut hanya pedoman umum; makna praktis tetap bergantung pada konteks waktu checkout.</p>
 </section>
 </section>
 <section id="simulasi-mengapa-welch-lebih-aman" class="level3" data-number="3.5.3">
@@ -938,11 +960,13 @@ mean of x mean of y
 </div>
 </div>
 </div>
+<p><strong>Interpretasi simulasi kesalahan Tipe I:</strong> Simulasi membangkitkan dua kelompok yang sebenarnya memiliki rata-rata populasi sama, tetapi ukuran sampel dan variansnya berbeda. Proporsi penolakan H0 selama 5.000 pengulangan memperkirakan tingkat kesalahan Tipe I. Metode yang proporsinya lebih dekat dengan 0,05 lebih sesuai dengan taraf signifikansi yang ditetapkan pada kondisi simulasi ini. Angka hasil simulasi dapat sedikit berubah jika seed atau jumlah pengulangan diubah. Simulasi ini memperlihatkan mengapa asumsi varians sama pada uji pooled perlu diperhatikan.</p>
 </section>
 </section>
 <section id="uji-t-berpasangan" class="level2" data-number="3.6">
 <h2 data-number="3.6" class="anchored" data-anchor-id="uji-t-berpasangan"><span class="header-section-number">3.6</span> Uji t Berpasangan</h2>
 <p>Uji berpasangan digunakan ketika dua pengukuran berasal dari subjek yang sama. Analisis dilakukan pada selisih setiap pasangan.</p>
+<p><strong>Interpretasi uji t dua sampel independen:</strong> Uji ini digunakan ketika anggota kelompok A dan B berbeda serta tidak memiliki pasangan alami. Pada contoh checkout, waktu dari desain lama dan desain baru dibandingkan sebagai dua kelompok independen. Pemilihan Welch mengurangi ketergantungan pada asumsi bahwa kedua kelompok mempunyai varians yang sama.</p>
 <section id="contoh-skor-sebelum-dan-sesudah-pelatihan" class="level3" data-number="3.6.1">
 <h3 data-number="3.6.1" class="anchored" data-anchor-id="contoh-skor-sebelum-dan-sesudah-pelatihan"><span class="header-section-number">3.6.1</span> Contoh Skor Sebelum dan Sesudah Pelatihan</h3>
 <div class="cell">
@@ -1104,6 +1128,7 @@ mean difference
        4.583333 </code></pre>
 </div>
 </div>
+<p><strong>Interpretasi data berpasangan:</strong> Setiap baris menghubungkan skor sebelum dan sesudah dari karyawan yang sama. Nilai selisih dihitung sebagai skor sesudah dikurangi skor sebelum; selisih positif berarti skor meningkat. Rata-rata selisih menunjukkan perubahan rata-rata, sedangkan simpangan baku selisih menggambarkan variasi perubahan antar-karyawan. Grafik garis membantu melihat arah perubahan setiap karyawan, sementara histogram menunjukkan sebaran nilai selisih. Normalitas yang relevan untuk uji t berpasangan adalah normalitas nilai selisih, bukan keharusan bahwa data sebelum dan sesudah masing-masing normal secara terpisah.</p>
 </section>
 <section id="mengapa-pasangan-penting" class="level3" data-number="3.6.2">
 <h3 data-number="3.6.2" class="anchored" data-anchor-id="mengapa-pasangan-penting"><span class="header-section-number">3.6.2</span> Mengapa Pasangan Penting?</h3>
@@ -1145,6 +1170,7 @@ mean difference
 </div>
 </div>
 <p>Data berpasangan mengurangi variasi antarindividu dan berfokus pada perubahan setiap orang. Jangan menggunakan uji berpasangan jika tidak ada hubungan alami antara observasi.</p>
+<p><strong>Interpretasi hasil uji t berpasangan:</strong> Uji <code>paired = TRUE</code> menguji rata-rata selisih sesudah − sebelum. Karena hipotesis alternatif menyatakan peningkatan, p-value satu sisi digunakan untuk menilai apakah rata-rata selisih lebih besar dari nol. Jika p-value &lt; 0,05, terdapat bukti bahwa skor setelah pelatihan lebih tinggi. Kesimpulan ini berlaku pada data yang dianalisis dan tidak otomatis membuktikan bahwa pelatihan menjadi satu-satunya penyebab peningkatan.</p>
 </section>
 </section>
 <section id="menafsirkan-dan-melaporkan-hasil" class="level2" data-number="3.7">
@@ -1213,6 +1239,9 @@ mean difference
 <h3 data-number="3.7.2" class="anchored" data-anchor-id="format-pelaporan"><span class="header-section-number">3.7.2</span> Format Pelaporan</h3>
 <p>Contoh kalimat laporan:</p>
 <p>“Uji t Welch menunjukkan waktu checkout desain baru lebih cepat daripada desain lama. Hasil dilaporkan dengan nilai t, derajat bebas, p-value, selisih rata-rata, interval kepercayaan 95%, dan Cohen’s d.”</p>
+<p><strong>Interpretasi perbandingan berpasangan dan independen:</strong> Analisis berpasangan mempertahankan hubungan antara dua skor milik orang yang sama dan menguji perubahan dalam diri setiap karyawan. Analisis independen mengabaikan pasangan tersebut dan memperlakukan kedua kumpulan skor seolah-olah berasal dari orang berbeda. Karena struktur data sebenarnya berpasangan, hasil independen tidak tepat dijadikan dasar kesimpulan. Perbedaan statistik dan p-value pada tabel memperlihatkan bahwa pilihan rancangan uji dapat memengaruhi hasil.</p>
+<p><strong>Interpretasi anatomi output <code>t.test()</code>:</strong> Statistik t menunjukkan jarak estimasi dari nilai hipotesis nol dalam satuan standard error. Derajat bebas menentukan distribusi acuan. P-value adalah peluang memperoleh statistik uji setidaknya seekstrem hasil pengamatan dengan menganggap H0 benar; p-value bukan peluang bahwa H0 benar. Interval kepercayaan memberikan rentang nilai parameter yang masih masuk akal berdasarkan data dan metode yang digunakan. <code>sample estimates</code> menampilkan estimasi rata-rata atau selisih rata-rata yang diuji.</p>
+<p><strong>Interpretasi format pelaporan:</strong> Laporan yang baik tidak hanya menyebutkan bahwa hasil signifikan atau tidak signifikan. Sertakan jenis uji, arah perbedaan, statistik t, derajat bebas, p-value, interval kepercayaan, dan ukuran efek jika tersedia. Jelaskan juga makna hasil dalam konteks penelitian, misalnya berapa detik perbedaan waktu checkout, bukan hanya menyajikan angka statistik.</p>
 </section>
 </section>
 <section id="studi-kasus-evaluasi-program-pelatihan-analitik" class="level2" data-number="3.8">
@@ -1264,6 +1293,7 @@ mean difference
 </table>
 </div>
 </div>
+<p><strong>Interpretasi ringkasan studi kasus:</strong> Tabel membandingkan rata-rata pre-test, post-test, dan gain (post-test dikurangi pre-test) pada peserta luring dan daring. Rata-rata pre-test menggambarkan kemampuan awal, post-test menggambarkan hasil setelah program, dan gain menunjukkan perubahan skor. Perbandingan gain membantu melihat perbedaan peningkatan antarkelompok, tetapi tidak dengan sendirinya menghilangkan seluruh kemungkinan faktor perancu.</p>
 <section id="pertanyaan-1-apakah-rata-rata-post-test-mencapai-70" class="level3" data-number="3.8.1">
 <h3 data-number="3.8.1" class="anchored" data-anchor-id="pertanyaan-1-apakah-rata-rata-post-test-mencapai-70"><span class="header-section-number">3.8.1</span> Pertanyaan 1: Apakah Rata-rata Post-test Mencapai 70?</h3>
 <p>H0: μ ≤ 70; H1: μ &gt; 70.</p>
@@ -1297,6 +1327,7 @@ mean of x
 </div>
 </div>
 </div>
+<p><strong>Interpretasi pertanyaan 1:</strong> Uji t satu sampel membandingkan rata-rata post-test seluruh peserta dengan nilai acuan 70. Histogram menunjukkan distribusi nilai dan garis vertikal merah menandai batas 70. Jika p-value uji satu sisi lebih kecil dari 0,05, terdapat bukti bahwa rata-rata post-test melebihi 70. Jika tidak, data belum cukup mendukung klaim bahwa rata-rata melampaui 70; hal ini bukan bukti bahwa rata-ratanya pasti sama dengan 70.</p>
 </section>
 <section id="pertanyaan-2-apakah-pelatihan-meningkatkan-skor" class="level3" data-number="3.8.2">
 <h3 data-number="3.8.2" class="anchored" data-anchor-id="pertanyaan-2-apakah-pelatihan-meningkatkan-skor"><span class="header-section-number">3.8.2</span> Pertanyaan 2: Apakah Pelatihan Meningkatkan Skor?</h3>
@@ -1331,6 +1362,7 @@ mean difference
 </div>
 </div>
 </div>
+<p><strong>Interpretasi pertanyaan 2:</strong> Uji t berpasangan membandingkan nilai post-test dan pre-test dari peserta yang sama. Selisih positif menunjukkan peningkatan nilai. Boxplot gain memperlihatkan pusat dan penyebaran perubahan skor. P-value satu sisi dari uji berpasangan digunakan untuk menilai apakah rata-rata peningkatan lebih besar dari nol.</p>
 </section>
 <section id="pertanyaan-3-apakah-kenaikan-berbeda-antara-luring-dan-daring" class="level3" data-number="3.8.3">
 <h3 data-number="3.8.3" class="anchored" data-anchor-id="pertanyaan-3-apakah-kenaikan-berbeda-antara-luring-dan-daring"><span class="header-section-number">3.8.3</span> Pertanyaan 3: Apakah Kenaikan Berbeda antara Luring dan Daring?</h3>
@@ -1375,6 +1407,7 @@ mean of x mean of y
 </div>
 </div>
 </div>
+<p><strong>Interpretasi pertanyaan 3:</strong> Uji Welch membandingkan gain peserta luring dengan gain peserta daring karena kedua kelompok terdiri dari orang yang berbeda. Selisih rata-rata gain yang positif berarti rata-rata peningkatan kelompok luring lebih tinggi daripada daring. P-value dua sisi menilai apakah terdapat perbedaan rata-rata gain. Boxplot membantu membandingkan median, rentang, dan variasi gain, tetapi keputusan signifikansi tetap mengacu pada hasil uji.</p>
 </section>
 <section id="tabel-ringkasan-tiga-pertanyaan" class="level3" data-number="3.8.4">
 <h3 data-number="3.8.4" class="anchored" data-anchor-id="tabel-ringkasan-tiga-pertanyaan"><span class="header-section-number">3.8.4</span> Tabel Ringkasan Tiga Pertanyaan</h3>
@@ -1440,6 +1473,7 @@ mean of x mean of y
 </div>
 </div>
 <p><strong>Pembahasan:</strong> Pertanyaan pertama membandingkan satu kelompok dengan angka acuan. Pertanyaan kedua membandingkan dua pengukuran pada orang yang sama. Pertanyaan ketiga membandingkan dua kelompok peserta yang berbeda. Penggunaan gain membantu memperhitungkan perbedaan skor awal, tetapi kesimpulan sebab-akibat tetap memerlukan desain penelitian yang baik.</p>
+<p><strong>Interpretasi tabel ringkasan tiga pertanyaan:</strong> Ketiga pertanyaan memakai uji yang berbeda karena tujuan dan struktur datanya berbeda. Pertanyaan pertama menggunakan uji t satu sampel karena post-test dibandingkan dengan angka acuan 70. Pertanyaan kedua menggunakan uji t berpasangan karena pre-test dan post-test berasal dari peserta yang sama. Pertanyaan ketiga menggunakan uji t independen Welch karena gain dua kelompok peserta yang berbeda dibandingkan. Nilai p-value pada setiap baris harus ditafsirkan sesuai hipotesis dan arah pengujian masing-masing.</p>
 </section>
 </section>
 <section id="latihan-mandiri" class="level2" data-number="3.9">
@@ -1585,6 +1619,7 @@ mean of x mean of y
 </div>
 </div>
 <p><strong>Jawaban:</strong> Uji yang tepat adalah uji t berpasangan. Pada data ini, uji berpasangan menghasilkan p-value sekitar 0,0028, sedangkan analisis independen yang keliru menghasilkan sekitar 0,0794.</p>
+<p><strong>Interpretasi Latihan A:</strong> Dataset <code>sleep</code> mencatat tambahan jam tidur pada pasien yang sama setelah menerima dua obat. Karena dua nilai berasal dari pasien yang sama, uji t berpasangan merupakan analisis yang sesuai. Perbedaan p-value antara metode berpasangan dan independen terjadi karena metode independen mengabaikan keterkaitan dua pengukuran dari pasien yang sama. QQ-Plot selisih digunakan untuk menilai apakah distribusi perbedaan kedua obat cukup mendekati normal.</p>
 </section>
 </section>
 <section id="latihan-b-dataset-toothgrowth-uji-t-independen" class="level3" data-number="3.9.3">
@@ -1672,6 +1707,7 @@ mean in group OJ mean in group VC
 </div>
 </div>
 <p><strong>Kesimpulan:</strong> Pada dosis 0,5 mg/hari, rata-rata panjang odontoblas kelompok OJ lebih tinggi daripada VC. Hasil uji Welch pada materi menunjukkan t sekitar 3,17 dan p-value sekitar 0,0064.</p>
+<p><strong>Interpretasi hasil ToothGrowth:</strong> Tabel ringkasan membandingkan jumlah data, rata-rata, dan simpangan baku panjang odontoblas pada kelompok OJ dan VC untuk dosis 0,5. Rata-rata kelompok OJ lebih tinggi pada data contoh. Uji Welch menguji apakah perbedaan rata-rata kedua kelompok dapat dibedakan secara statistik. Boxplot memperlihatkan perbandingan sebaran dan kemungkinan pencilan. P-value yang lebih kecil dari 0,05 menjadi bukti adanya perbedaan rata-rata, sedangkan Cohen’s d membantu menggambarkan besar perbedaannya. Tanda Cohen’s d mengikuti urutan OJ dikurangi VC.</p>
 </section>
 <section id="tugas-5-kesimpulan-lengkap" class="level4">
 <h4 class="anchored" data-anchor-id="tugas-5-kesimpulan-lengkap">Tugas 5: Kesimpulan Lengkap</h4>
@@ -1700,6 +1736,7 @@ mean of x
 </div>
 </div>
 <p><strong>Jawaban:</strong> Berdasarkan materi, p-value sekitar 0,4716. Belum ada bukti bahwa rata-rata kelompok VC dosis 2 mg/hari berbeda dari 25.</p>
+<p><strong>Interpretasi tugas 5:</strong> Pelaporan perlu menyertakan statistik deskriptif kedua kelompok, hasil uji Welch, interval kepercayaan selisih rata-rata, serta Cohen’s d.&nbsp;Dengan demikian, pembaca dapat mengetahui arah perbedaan, ketidakpastian estimasi, signifikansi statistik, dan besar efek. Signifikansi statistik tidak selalu berarti perbedaannya penting secara praktis.</p>
 </section>
 </section>
 <section id="latihan-tambahan-self-check" class="level3" data-number="3.9.4">
@@ -1736,6 +1773,7 @@ mean of x
 </tr>
 </tbody>
 </table>
+<p><strong>Interpretasi uji t satu sampel VC dosis 2:</strong> Pengujian membandingkan rata-rata panjang odontoblas kelompok VC pada dosis 2 dengan nilai acuan 25. P-value sekitar 0,4716 lebih besar dari 0,05, sehingga H0 gagal ditolak. Artinya, data belum memberikan bukti yang cukup bahwa rata-rata berbeda dari 25. Hasil ini tidak membuktikan bahwa rata-rata populasi tepat sama dengan 25.</p>
 </section>
 <section id="soal-b-uji-manual" class="level4">
 <h4 class="anchored" data-anchor-id="soal-b-uji-manual">Soal B: Uji Manual</h4>
@@ -1753,6 +1791,7 @@ mean of x
 </div>
 </div>
 <p><strong>Jawaban:</strong> p-value sekitar 0,064. Karena lebih besar dari 0,05, H0 tidak ditolak.</p>
+<p><strong>Interpretasi pemilihan uji pada Soal A:</strong> Gaji lulusan dua universitas dibandingkan pada dua kelompok orang yang berbeda, sehingga digunakan uji t independen Welch. Tekanan darah sebelum dan sesudah terapi berasal dari pasien yang sama, sehingga digunakan uji t berpasangan. Isi botol dibandingkan dengan satu nilai acuan dan simpangan baku populasi diketahui, sehingga digunakan uji z satu sampel. Pengukuran TSS hulu dan hilir pada hari yang sama merupakan pasangan berdasarkan hari, sehingga digunakan uji t berpasangan.</p>
 </section>
 <section id="soal-c-uji-t-pooled-dan-cohens-d" class="level4">
 <h4 class="anchored" data-anchor-id="soal-c-uji-t-pooled-dan-cohens-d">Soal C: Uji t Pooled dan Cohen’s d</h4>
@@ -1770,19 +1809,37 @@ mean of x
 1 5.582114 2.312734 25 0.02925423 0.895718</code></pre>
 </div>
 </div>
+<p><strong>Interpretasi Soal B:</strong> Nilai p-value sekitar 0,064 lebih besar daripada taraf signifikansi 0,05. Oleh karena itu, H0 gagal ditolak. Data belum memberikan bukti yang cukup bahwa rata-rata berbeda dari 100. Keputusan ini tidak berarti H0 terbukti benar; hasil dapat dipengaruhi ukuran sampel, variasi data, dan besar perbedaan yang diamati.</p>
 </section>
 <section id="soal-d-kesalahan-analisis-kafein" class="level4">
 <h4 class="anchored" data-anchor-id="soal-d-kesalahan-analisis-kafein">Soal D: Kesalahan Analisis Kafein</h4>
 <p>Data peserta yang sama diuji dengan dan tanpa kafein, sehingga seharusnya memakai <code>t.test(kafein, tanpa, paired = TRUE)</code>. Gagal menolak H0 bukan bukti bahwa kafein sama sekali tidak berpengaruh. Periksa juga interval kepercayaan, besar efek, dan urutan perlakuan.</p>
+<p><strong>Interpretasi Soal C:</strong> Simpangan baku gabungan (sp) digunakan karena perhitungan menerapkan uji t pooled dengan asumsi varians populasi sama. Statistik t menunjukkan selisih rata-rata 5 dibandingkan standard error selisih tersebut. P-value dua sisi menentukan apakah perbedaan cukup kuat secara statistik pada taraf 5%. Cohen’s d menyatakan selisih rata-rata dalam satuan simpangan baku gabungan; tanda positif menunjukkan rata-rata kelompok pertama lebih tinggi daripada kelompok kedua.</p>
 </section>
 </section>
 </section>
 <section id="kesalahan-umum-dalam-uji-z-dan-uji-t" class="level2" data-number="3.10">
 <h2 data-number="3.10" class="anchored" data-anchor-id="kesalahan-umum-dalam-uji-z-dan-uji-t"><span class="header-section-number">3.10</span> Kesalahan Umum dalam Uji z dan Uji t</h2>
 <ol type="1">
-<li>Menganalisis data berpasangan sebagai independen.</li>
-<li>Menganali</li>
+<li>Menganalisis data berpasangan sebagai data independen, padahal dua pengukuran berasal dari subjek yang sama.</li>
+<li>Menggunakan uji z ketika simpangan baku populasi tidak diketahui tanpa menjelaskan pendekatan yang digunakan.</li>
+<li>Menganggap semua uji t dua sampel harus menggunakan asumsi varians sama. Uji Welch dapat digunakan ketika kesamaan varians tidak dapat dipastikan.</li>
+<li>Memilih uji hanya berdasarkan jumlah sampel tanpa mempertimbangkan rancangan penelitian dan hubungan antarobservasi.</li>
+<li>Mengabaikan pencilan dan bentuk distribusi, terutama ketika ukuran sampel kecil.</li>
+<li>Mengartikan p-value sebagai peluang bahwa H0 benar. P-value dihitung dengan mengasumsikan H0 benar.</li>
+<li>Menyimpulkan bahwa H0 terbukti benar ketika p-value lebih besar dari 0,05. Istilah yang tepat adalah gagal menolak H0.</li>
+<li>Hanya melaporkan signifikan atau tidak signifikan tanpa menyebutkan arah perbedaan, interval kepercayaan, dan ukuran efek.</li>
+<li>Menganggap hasil signifikan secara statistik selalu penting secara praktis.</li>
+<li>Menarik kesimpulan sebab-akibat hanya dari perbedaan rata-rata, tanpa mempertimbangkan rancangan penelitian dan faktor lain yang mungkin memengaruhi hasil.</li>
 </ol>
+</section>
+<section id="interpretasi-keseluruhan-bab-3" class="level2" data-number="3.11">
+<h2 data-number="3.11" class="anchored" data-anchor-id="interpretasi-keseluruhan-bab-3"><span class="header-section-number">3.11</span> Interpretasi Keseluruhan Bab 3</h2>
+<p>Materi ini menunjukkan bahwa uji z dan uji t digunakan untuk menarik kesimpulan mengenai rata-rata populasi berdasarkan data sampel. Langkah pertama sebelum melakukan pengujian adalah memahami pertanyaan penelitian dan rancangan pengumpulan data. Uji satu sampel digunakan ketika rata-rata satu kelompok dibandingkan dengan nilai acuan. Uji dua sampel independen digunakan ketika dua kelompok yang berbeda dibandingkan, sedangkan uji t berpasangan digunakan ketika dua pengukuran berasal dari subjek yang sama.</p>
+<p>Uji z digunakan ketika simpangan baku populasi diketahui, sedangkan uji t umumnya digunakan ketika simpangan baku populasi tidak diketahui dan harus diperkirakan dari sampel. Pada uji t dua sampel independen, metode Welch lebih fleksibel karena tidak mengharuskan varians kedua populasi sama. Sementara itu, pada uji t berpasangan, analisis dilakukan terhadap selisih setiap pasangan pengamatan sehingga hubungan antar-pengukuran tetap diperhitungkan.</p>
+<p>Hasil pengujian perlu dibaca melalui statistik uji, derajat bebas, p-value, dan interval kepercayaan. P-value yang lebih kecil daripada taraf signifikansi 0,05 menjadi dasar untuk menolak H0. Sebaliknya, jika p-value sama dengan atau lebih besar dari 0,05, keputusan yang tepat adalah gagal menolak H0. Keputusan tersebut tidak membuktikan bahwa H0 benar, tetapi menunjukkan bahwa bukti dari sampel belum cukup kuat untuk menolaknya.</p>
+<p>Selain signifikansi statistik, arah dan besar perbedaan juga perlu diperhatikan. Selisih rata-rata menjelaskan kelompok mana yang memiliki rata-rata lebih tinggi, interval kepercayaan menunjukkan rentang nilai parameter yang masih masuk akal berdasarkan data, sedangkan ukuran efek seperti Cohen’s d membantu menggambarkan besarnya perbedaan dalam satuan simpangan baku. Grafik seperti histogram, boxplot, dan QQ-Plot mendukung pemeriksaan pola data serta asumsi pengujian.</p>
+<p>Dengan demikian, kesimpulan yang baik tidak hanya bergantung pada nilai p-value. Peneliti perlu memilih metode yang sesuai, memeriksa asumsi, memahami konteks data, dan melaporkan hasil secara lengkap. Penggunaan uji z dan uji t secara tepat membantu menghasilkan interpretasi yang lebih objektif serta menghindari kesimpulan yang berlebihan.</p>
 
 
 </section>
