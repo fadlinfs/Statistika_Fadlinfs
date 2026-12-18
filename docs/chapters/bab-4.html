@@ -8,7 +8,7 @@
 
 <meta name="description" content="Deskripsi singkat tentang buku">
 
-<title>4&nbsp; Masalah Uji Berganda – Praktikum Statistik</title>
+<title>4&nbsp; Uji F dan One-Way ANOVA – Praktikum Statistik</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -157,7 +157,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alihkan bilah sisi" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Jalur"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/bab-4.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Masalah Uji Berganda</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Jalur"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/bab-4.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Uji F dan One-Way ANOVA</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Mencari" onclick="window.quartoOpenSearch();">
@@ -214,13 +214,13 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/bab-4.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Masalah Uji Berganda</span></span></a>
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Uji F dan One-Way ANOVA</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/bab-5.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Konsep Desain Faktorial</span></span></a>
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Two-Way ANOVA</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -239,16 +239,19 @@ window.Quarto = {
     <h2 id="toc-title">Daftar Isi</h2>
    
   <ul>
-  <li><a href="#simulasi-perbandingan-banyak-uji-t-dan-anova" id="toc-simulasi-perbandingan-banyak-uji-t-dan-anova" class="nav-link active" data-scroll-target="#simulasi-perbandingan-banyak-uji-t-dan-anova"><span class="header-section-number">4.0.1</span> Simulasi Perbandingan Banyak Uji t dan ANOVA</a></li>
-  <li><a href="#uji-f-membandingkan-dua-varians" id="toc-uji-f-membandingkan-dua-varians" class="nav-link" data-scroll-target="#uji-f-membandingkan-dua-varians"><span class="header-section-number">4.1</span> Uji F: Membandingkan Dua Varians</a>
+  <li><a href="#masalah-uji-berganda" id="toc-masalah-uji-berganda" class="nav-link active" data-scroll-target="#masalah-uji-berganda"><span class="header-section-number">4.1</span> Masalah Uji Berganda</a>
   <ul class="collapse">
-  <li><a href="#distribusi-f" id="toc-distribusi-f" class="nav-link" data-scroll-target="#distribusi-f"><span class="header-section-number">4.1.1</span> Distribusi F</a></li>
-  <li><a href="#contoh-konsistensi-dua-mesin-pengisi" id="toc-contoh-konsistensi-dua-mesin-pengisi" class="nav-link" data-scroll-target="#contoh-konsistensi-dua-mesin-pengisi"><span class="header-section-number">4.1.2</span> Contoh: Konsistensi Dua Mesin Pengisi</a></li>
+  <li><a href="#simulasi-perbandingan-banyak-uji-t-dan-anova" id="toc-simulasi-perbandingan-banyak-uji-t-dan-anova" class="nav-link" data-scroll-target="#simulasi-perbandingan-banyak-uji-t-dan-anova"><span class="header-section-number">4.1.1</span> Simulasi Perbandingan Banyak Uji t dan ANOVA</a></li>
   </ul></li>
-  <li><a href="#logika-one-way-anova" id="toc-logika-one-way-anova" class="nav-link" data-scroll-target="#logika-one-way-anova"><span class="header-section-number">4.2</span> Logika One-Way ANOVA</a>
+  <li><a href="#uji-f-membandingkan-dua-varians" id="toc-uji-f-membandingkan-dua-varians" class="nav-link" data-scroll-target="#uji-f-membandingkan-dua-varians"><span class="header-section-number">4.2</span> Uji F: Membandingkan Dua Varians</a>
   <ul class="collapse">
-  <li><a href="#hipotesis-one-way-anova" id="toc-hipotesis-one-way-anova" class="nav-link" data-scroll-target="#hipotesis-one-way-anova"><span class="header-section-number">4.2.1</span> Hipotesis One-Way ANOVA</a></li>
-  <li><a href="#perbandingan-variasi-antarkelompok-dan-dalam-kelompok" id="toc-perbandingan-variasi-antarkelompok-dan-dalam-kelompok" class="nav-link" data-scroll-target="#perbandingan-variasi-antarkelompok-dan-dalam-kelompok"><span class="header-section-number">4.2.2</span> Perbandingan Variasi Antarkelompok dan Dalam Kelompok</a></li>
+  <li><a href="#distribusi-f" id="toc-distribusi-f" class="nav-link" data-scroll-target="#distribusi-f"><span class="header-section-number">4.2.1</span> Distribusi F</a></li>
+  <li><a href="#contoh-konsistensi-dua-mesin-pengisi" id="toc-contoh-konsistensi-dua-mesin-pengisi" class="nav-link" data-scroll-target="#contoh-konsistensi-dua-mesin-pengisi"><span class="header-section-number">4.2.2</span> Contoh: Konsistensi Dua Mesin Pengisi</a></li>
+  </ul></li>
+  <li><a href="#logika-one-way-anova" id="toc-logika-one-way-anova" class="nav-link" data-scroll-target="#logika-one-way-anova"><span class="header-section-number">4.3</span> Logika One-Way ANOVA</a>
+  <ul class="collapse">
+  <li><a href="#hipotesis-one-way-anova" id="toc-hipotesis-one-way-anova" class="nav-link" data-scroll-target="#hipotesis-one-way-anova"><span class="header-section-number">4.3.1</span> Hipotesis One-Way ANOVA</a></li>
+  <li><a href="#perbandingan-variasi-antarkelompok-dan-dalam-kelompok" id="toc-perbandingan-variasi-antarkelompok-dan-dalam-kelompok" class="nav-link" data-scroll-target="#perbandingan-variasi-antarkelompok-dan-dalam-kelompok"><span class="header-section-number">4.3.2</span> Perbandingan Variasi Antarkelompok dan Dalam Kelompok</a></li>
   </ul></li>
   <li><a href="#dekomposisi-variasi" id="toc-dekomposisi-variasi" class="nav-link" data-scroll-target="#dekomposisi-variasi"><span class="header-section-number">5</span> Dekomposisi Variasi</a>
   <ul class="collapse">
@@ -302,7 +305,7 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Masalah Uji Berganda</span></h1>
+<h1 class="title"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Uji F dan One-Way ANOVA</span></h1>
 </div>
 
 
@@ -319,6 +322,8 @@ window.Quarto = {
 </header>
 
 
+<section id="masalah-uji-berganda" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="masalah-uji-berganda"><span class="header-section-number">4.1</span> Masalah Uji Berganda</h2>
 <p>Jika terdapat beberapa kelompok, melakukan uji t untuk setiap pasangan dapat meningkatkan peluang terjadinya kesalahan Tipe I (<em>false positive</em>). Banyaknya pasangan uji untuk (k) kelompok dihitung dengan kombinasi:</p>
 <p>[ = ]</p>
 <div class="cell">
@@ -385,8 +390,8 @@ window.Quarto = {
 </div>
 </div>
 <p><strong>Interpretasi:</strong> Semakin banyak kelompok yang dibandingkan, semakin banyak uji t yang harus dilakukan. Pada enam kelompok terdapat 15 perbandingan dan peluang minimal satu <em>false positive</em> sekitar 0,537 atau 53,7%. Hal ini menunjukkan bahwa penggunaan banyak uji t tanpa koreksi dapat meningkatkan risiko kesalahan Tipe I.</p>
-<section id="simulasi-perbandingan-banyak-uji-t-dan-anova" class="level3" data-number="4.0.1">
-<h3 data-number="4.0.1" class="anchored" data-anchor-id="simulasi-perbandingan-banyak-uji-t-dan-anova"><span class="header-section-number">4.0.1</span> Simulasi Perbandingan Banyak Uji t dan ANOVA</h3>
+<section id="simulasi-perbandingan-banyak-uji-t-dan-anova" class="level3" data-number="4.1.1">
+<h3 data-number="4.1.1" class="anchored" data-anchor-id="simulasi-perbandingan-banyak-uji-t-dan-anova"><span class="header-section-number">4.1.1</span> Simulasi Perbandingan Banyak Uji t dan ANOVA</h3>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1201</span>)</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -413,8 +418,9 @@ window.Quarto = {
 </div>
 <p><strong>Interpretasi:</strong> Simulasi dilakukan sebanyak 3.000 kali pada enam kelompok yang berasal dari populasi dengan rata-rata sama. Hasil simulasi pada materi menunjukkan bahwa banyak uji t tanpa koreksi lebih sering menghasilkan perbedaan palsu dibandingkan satu uji ANOVA. ANOVA lebih sesuai untuk menguji kesamaan rata-rata beberapa kelompok secara bersamaan karena tingkat kesalahan Tipe I keseluruhan lebih terkendali.</p>
 </section>
-<section id="uji-f-membandingkan-dua-varians" class="level2" data-number="4.1">
-<h2 data-number="4.1" class="anchored" data-anchor-id="uji-f-membandingkan-dua-varians"><span class="header-section-number">4.1</span> Uji F: Membandingkan Dua Varians</h2>
+</section>
+<section id="uji-f-membandingkan-dua-varians" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="uji-f-membandingkan-dua-varians"><span class="header-section-number">4.2</span> Uji F: Membandingkan Dua Varians</h2>
 <p><strong>Uji F</strong> adalah uji statistik yang membandingkan rasio dua varians (<span class="math inline">\(F = s_1^2 / s_2^2\)</span>) untuk mengetahui apakah tingkat penyebaran data antara dua kelompok sama (homogen) atau berbeda secara signifikan.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>df1 <span class="ot">&lt;-</span> <span class="dv">9</span>; df2 <span class="ot">&lt;-</span> <span class="dv">9</span></span>
@@ -435,8 +441,8 @@ window.Quarto = {
 </div>
 </div>
 </div>
-<section id="distribusi-f" class="level3" data-number="4.1.1">
-<h3 data-number="4.1.1" class="anchored" data-anchor-id="distribusi-f"><span class="header-section-number">4.1.1</span> Distribusi F</h3>
+<section id="distribusi-f" class="level3" data-number="4.2.1">
+<h3 data-number="4.2.1" class="anchored" data-anchor-id="distribusi-f"><span class="header-section-number">4.2.1</span> Distribusi F</h3>
 <p>Distribusi F digunakan untuk menganalisis rasio dua varians sampel. Nilai distribusi F selalu positif dan memiliki bentuk menceng ke kanan.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">curve</span>(</span>
@@ -469,8 +475,8 @@ window.Quarto = {
 </div>
 <p><strong>Interpretasi:</strong> Grafik menunjukkan beberapa bentuk distribusi F dengan derajat bebas berbeda. Distribusi F hanya memiliki nilai positif dan cenderung menceng ke kanan. Perubahan derajat bebas memengaruhi bentuk dan penyebaran kurva distribusi.</p>
 </section>
-<section id="contoh-konsistensi-dua-mesin-pengisi" class="level3" data-number="4.1.2">
-<h3 data-number="4.1.2" class="anchored" data-anchor-id="contoh-konsistensi-dua-mesin-pengisi"><span class="header-section-number">4.1.2</span> Contoh: Konsistensi Dua Mesin Pengisi</h3>
+<section id="contoh-konsistensi-dua-mesin-pengisi" class="level3" data-number="4.2.2">
+<h3 data-number="4.2.2" class="anchored" data-anchor-id="contoh-konsistensi-dua-mesin-pengisi"><span class="header-section-number">4.2.2</span> Contoh: Konsistensi Dua Mesin Pengisi</h3>
 <p>Contoh ini membandingkan varians hasil pengisian dua mesin. Hipotesis yang digunakan:</p>
 <ul>
 <li>(H_0): varians mesin A sama dengan varians mesin B.</li>
@@ -535,8 +541,8 @@ ratio of variances
 <p><strong>Interpretasi:</strong> Berdasarkan hasil pada materi, nilai F sekitar 2,782 dengan <em>p-value</em> 0,04803. Karena <em>p-value</em> lebih kecil dari 0,05, maka (H_0) ditolak. Artinya, terdapat perbedaan varians yang signifikan antara kedua mesin. Varians mesin B lebih kecil sehingga mesin B menunjukkan hasil pengisian yang lebih konsisten. Uji F dua varians sensitif terhadap penyimpangan normalitas, sehingga asumsi normalitas perlu diperhatikan.</p>
 </section>
 </section>
-<section id="logika-one-way-anova" class="level2" data-number="4.2">
-<h2 data-number="4.2" class="anchored" data-anchor-id="logika-one-way-anova"><span class="header-section-number">4.2</span> Logika One-Way ANOVA</h2>
+<section id="logika-one-way-anova" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="logika-one-way-anova"><span class="header-section-number">4.3</span> Logika One-Way ANOVA</h2>
 <p>One-Way ANOVA merupakan metode statistik yang digunakan untuk menguji apakah terdapat perbedaan rata-rata antara tiga kelompok atau lebih berdasarkan satu faktor. Pengujian ini dilakukan dengan membandingkan variasi antarkelompok (<em>between-group variation</em>) dan variasi dalam kelompok (<em>within-group variation</em>).</p>
 <p>Logika utama One-Way ANOVA adalah bahwa perbedaan rata-rata antarkelompok perlu dibandingkan dengan tingkat penyebaran data di dalam masing-masing kelompok. Apabila variasi antarkelompok jauh lebih besar daripada variasi dalam kelompok, terdapat indikasi bahwa rata-rata kelompok tidak seluruhnya sama.</p>
 <p>Dalam pengujian ini, perbandingan kedua variasi dinyatakan melalui statistik F. Nilai F digunakan sebagai dasar untuk mengevaluasi hipotesis mengenai kesamaan rata-rata kelompok.</p>
@@ -549,8 +555,8 @@ ratio of variances
 <li>Menentukan keputusan pengujian berdasarkan nilai signifikansi.</li>
 </ol>
 <p>Melalui tahapan tersebut, One-Way ANOVA membantu menentukan apakah perbedaan rata-rata yang terlihat pada beberapa kelompok cukup kuat secara statistik atau hanya merupakan variasi yang terjadi secara alami dalam sampel.</p>
-<section id="hipotesis-one-way-anova" class="level3" data-number="4.2.1">
-<h3 data-number="4.2.1" class="anchored" data-anchor-id="hipotesis-one-way-anova"><span class="header-section-number">4.2.1</span> Hipotesis One-Way ANOVA</h3>
+<section id="hipotesis-one-way-anova" class="level3" data-number="4.3.1">
+<h3 data-number="4.3.1" class="anchored" data-anchor-id="hipotesis-one-way-anova"><span class="header-section-number">4.3.1</span> Hipotesis One-Way ANOVA</h3>
 <p>One-Way ANOVA digunakan untuk membandingkan rata-rata dari tiga kelompok atau lebih berdasarkan satu faktor.</p>
 <ul>
 <li>(H_0): seluruh rata-rata kelompok sama.</li>
@@ -558,8 +564,8 @@ ratio of variances
 </ul>
 <p>Penolakan (H_0) tidak berarti seluruh kelompok berbeda satu sama lain. Uji lanjut diperlukan untuk mengetahui pasangan kelompok yang berbeda.</p>
 </section>
-<section id="perbandingan-variasi-antarkelompok-dan-dalam-kelompok" class="level3" data-number="4.2.2">
-<h3 data-number="4.2.2" class="anchored" data-anchor-id="perbandingan-variasi-antarkelompok-dan-dalam-kelompok"><span class="header-section-number">4.2.2</span> Perbandingan Variasi Antarkelompok dan Dalam Kelompok</h3>
+<section id="perbandingan-variasi-antarkelompok-dan-dalam-kelompok" class="level3" data-number="4.3.2">
+<h3 data-number="4.3.2" class="anchored" data-anchor-id="perbandingan-variasi-antarkelompok-dan-dalam-kelompok"><span class="header-section-number">4.3.2</span> Perbandingan Variasi Antarkelompok dan Dalam Kelompok</h3>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1203</span>)</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -2585,8 +2591,8 @@ document.querySelectorAll('a[href^="http://"], a[href^="https://"]').forEach((li
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../chapters/bab-5.html" class="pagination-link" aria-label="Konsep Desain Faktorial">
-        <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Konsep Desain Faktorial</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../chapters/bab-5.html" class="pagination-link" aria-label="Two-Way ANOVA">
+        <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Two-Way ANOVA</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

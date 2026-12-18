@@ -1,5 +1,6 @@
-## Masalah Uji Berganda
+## Uji F dan One-Way ANOVA
 
+## Masalah Uji Berganda
 Jika terdapat beberapa kelompok, melakukan uji t untuk setiap pasangan dapat meningkatkan peluang terjadinya kesalahan Tipe I (*false positive*). Banyaknya pasangan uji untuk \(k\) kelompok dihitung dengan kombinasi:
 
 \[

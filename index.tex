@@ -5303,7 +5303,9 @@ lebih objektif serta menghindari kesimpulan yang berlebihan.
 
 \bookmarksetup{startatroot}
 
-\chapter{Masalah Uji Berganda}\label{masalah-uji-berganda}
+\chapter{Uji F dan One-Way ANOVA}\label{uji-f-dan-one-way-anova}
+
+\section{Masalah Uji Berganda}\label{masalah-uji-berganda}
 
 Jika terdapat beberapa kelompok, melakukan uji t untuk setiap pasangan
 dapat meningkatkan peluang terjadinya kesalahan Tipe I (\emph{false
@@ -5398,79 +5400,26 @@ bersamaan karena tingkat kesalahan Tipe I keseluruhan lebih terkendali.
 \section{Uji F: Membandingkan Dua
 Varians}\label{uji-f-membandingkan-dua-varians}
 
+\textbf{Uji F} adalah uji statistik yang membandingkan rasio dua varians
+(\(F = s_1^2 / s_2^2\)) untuk mengetahui apakah tingkat penyebaran data
+antara dua kelompok sama (homogen) atau berbeda secara signifikan.
+
 \begin{Shaded}
 \begin{Highlighting}[]
-\NormalTok{iklan }\OtherTok{\textless{}{-}} \FunctionTok{expand.grid}\NormalTok{(}
-  \AttributeTok{format =} \FunctionTok{c}\NormalTok{(}\StringTok{"Gambar"}\NormalTok{, }\StringTok{"Video"}\NormalTok{),}
-  \AttributeTok{platform =} \FunctionTok{c}\NormalTok{(}\StringTok{"Instagram"}\NormalTok{, }\StringTok{"TikTok"}\NormalTok{, }\StringTok{"YouTube"}\NormalTok{),}
-  \AttributeTok{ulangan =} \DecValTok{1}\SpecialCharTok{:}\DecValTok{10}
-\NormalTok{)}
+\NormalTok{df1 }\OtherTok{\textless{}{-}} \DecValTok{9}\NormalTok{; df2 }\OtherTok{\textless{}{-}} \DecValTok{9}
+\NormalTok{f\_crit }\OtherTok{\textless{}{-}} \FunctionTok{qf}\NormalTok{(}\FloatTok{0.95}\NormalTok{, df1, df2)}
+\NormalTok{f\_hit  }\OtherTok{\textless{}{-}} \FloatTok{4.05}
 
-\NormalTok{iklan}\SpecialCharTok{$}\NormalTok{ctr }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}
-  \FloatTok{2.1}\NormalTok{, }\FloatTok{2.3}\NormalTok{, }\FloatTok{2.4}\NormalTok{, }\FloatTok{2.2}\NormalTok{, }\FloatTok{2.5}\NormalTok{, }\FloatTok{2.3}\NormalTok{, }\FloatTok{2.6}\NormalTok{, }\FloatTok{2.4}\NormalTok{, }\FloatTok{2.2}\NormalTok{, }\FloatTok{2.5}\NormalTok{,}
-  \FloatTok{3.1}\NormalTok{, }\FloatTok{3.3}\NormalTok{, }\FloatTok{3.2}\NormalTok{, }\FloatTok{3.4}\NormalTok{, }\FloatTok{3.5}\NormalTok{, }\FloatTok{3.2}\NormalTok{, }\FloatTok{3.6}\NormalTok{, }\FloatTok{3.4}\NormalTok{, }\FloatTok{3.3}\NormalTok{, }\FloatTok{3.5}\NormalTok{,}
-  \FloatTok{2.8}\NormalTok{, }\FloatTok{2.9}\NormalTok{, }\FloatTok{3.0}\NormalTok{, }\FloatTok{2.7}\NormalTok{, }\FloatTok{3.1}\NormalTok{, }\FloatTok{2.9}\NormalTok{, }\FloatTok{3.2}\NormalTok{, }\FloatTok{3.0}\NormalTok{, }\FloatTok{2.8}\NormalTok{, }\FloatTok{3.1}\NormalTok{,}
-  \FloatTok{3.5}\NormalTok{, }\FloatTok{3.6}\NormalTok{, }\FloatTok{3.8}\NormalTok{, }\FloatTok{3.7}\NormalTok{, }\FloatTok{3.9}\NormalTok{, }\FloatTok{3.6}\NormalTok{, }\FloatTok{3.8}\NormalTok{, }\FloatTok{3.7}\NormalTok{, }\FloatTok{3.5}\NormalTok{, }\FloatTok{3.9}\NormalTok{,}
-  \FloatTok{2.5}\NormalTok{, }\FloatTok{2.6}\NormalTok{, }\FloatTok{2.8}\NormalTok{, }\FloatTok{2.7}\NormalTok{, }\FloatTok{2.9}\NormalTok{, }\FloatTok{2.6}\NormalTok{, }\FloatTok{2.8}\NormalTok{, }\FloatTok{2.7}\NormalTok{, }\FloatTok{2.5}\NormalTok{, }\FloatTok{2.9}\NormalTok{,}
-  \FloatTok{3.2}\NormalTok{, }\FloatTok{3.4}\NormalTok{, }\FloatTok{3.3}\NormalTok{, }\FloatTok{3.5}\NormalTok{, }\FloatTok{3.6}\NormalTok{, }\FloatTok{3.3}\NormalTok{, }\FloatTok{3.5}\NormalTok{, }\FloatTok{3.4}\NormalTok{, }\FloatTok{3.2}\NormalTok{, }\FloatTok{3.6}
-\NormalTok{)}
-
-\NormalTok{tab\_mean }\OtherTok{\textless{}{-}} \FunctionTok{with}\NormalTok{(}
-\NormalTok{  iklan,}
-  \FunctionTok{tapply}\NormalTok{(ctr, }\FunctionTok{list}\NormalTok{(format, platform), mean)}
-\NormalTok{)}
-
-\NormalTok{mean\_format }\OtherTok{\textless{}{-}} \FunctionTok{rowMeans}\NormalTok{(tab\_mean)}
-\NormalTok{mean\_platform }\OtherTok{\textless{}{-}} \FunctionTok{colMeans}\NormalTok{(tab\_mean)}
-
-\NormalTok{tab\_lengkap }\OtherTok{\textless{}{-}} \FunctionTok{cbind}\NormalTok{(}
-\NormalTok{  tab\_mean,}
-  \AttributeTok{Mean\_format =}\NormalTok{ mean\_format}
-\NormalTok{)}
-
-\NormalTok{tab\_lengkap }\OtherTok{\textless{}{-}} \FunctionTok{rbind}\NormalTok{(}
-\NormalTok{  tab\_lengkap,}
-  \AttributeTok{Mean\_platform =} \FunctionTok{c}\NormalTok{(mean\_platform, }\FunctionTok{mean}\NormalTok{(iklan}\SpecialCharTok{$}\NormalTok{ctr))}
-\NormalTok{)}
-
-\NormalTok{knitr}\SpecialCharTok{::}\FunctionTok{kable}\NormalTok{(}
-  \FunctionTok{round}\NormalTok{(tab\_lengkap, }\DecValTok{3}\NormalTok{),}
-  \AttributeTok{caption =} \StringTok{"Tabel Mean Sel dan Mean Marginal"}\NormalTok{,}
-  \AttributeTok{col.names =} \FunctionTok{c}\NormalTok{(}\StringTok{"Instagram"}\NormalTok{, }\StringTok{"TikTok"}\NormalTok{, }\StringTok{"YouTube"}\NormalTok{, }\StringTok{"Mean Format"}\NormalTok{),}
-  \AttributeTok{align =} \StringTok{"c"}
-\NormalTok{)}
+\FunctionTok{curve}\NormalTok{(}\FunctionTok{df}\NormalTok{(x, df1, df2), }\AttributeTok{from =} \DecValTok{0}\NormalTok{, }\AttributeTok{to =} \DecValTok{5}\NormalTok{, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{, }\AttributeTok{col =} \StringTok{"steelblue"}\NormalTok{,}
+      \AttributeTok{main =} \StringTok{"Kurva Distribusi Uji F"}\NormalTok{, }\AttributeTok{xlab =} \StringTok{"Nilai F"}\NormalTok{, }\AttributeTok{ylab =} \StringTok{"Density"}\NormalTok{)}
+\FunctionTok{abline}\NormalTok{(}\AttributeTok{v =}\NormalTok{ f\_crit, }\AttributeTok{col =} \StringTok{"red"}\NormalTok{, }\AttributeTok{lty =} \DecValTok{2}\NormalTok{, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{)}
+\FunctionTok{abline}\NormalTok{(}\AttributeTok{v =}\NormalTok{ f\_hit, }\AttributeTok{col =} \StringTok{"seagreen"}\NormalTok{, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{)}
+\FunctionTok{legend}\NormalTok{(}\StringTok{"topright"}\NormalTok{, }\AttributeTok{legend =} \FunctionTok{c}\NormalTok{(}\StringTok{"F Kritis"}\NormalTok{, }\StringTok{"F Hitung"}\NormalTok{),}
+       \AttributeTok{col =} \FunctionTok{c}\NormalTok{(}\StringTok{"red"}\NormalTok{, }\StringTok{"seagreen"}\NormalTok{), }\AttributeTok{lty =} \FunctionTok{c}\NormalTok{(}\DecValTok{2}\NormalTok{, }\DecValTok{1}\NormalTok{), }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{, }\AttributeTok{bty =} \StringTok{"n"}\NormalTok{)}
 \end{Highlighting}
 \end{Shaded}
 
-\begin{longtable}[]{@{}lcccc@{}}
-\caption{Tabel Mean Sel dan Mean Marginal}\tabularnewline
-\toprule\noalign{}
-& Instagram & TikTok & YouTube & Mean Format \\
-\midrule\noalign{}
-\endfirsthead
-\toprule\noalign{}
-& Instagram & TikTok & YouTube & Mean Format \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
-Gambar & 3.05 & 3.10 & 3.070 & 3.073 \\
-Video & 3.07 & 3.08 & 3.080 & 3.077 \\
-Mean\_platform & 3.06 & 3.09 & 3.075 & 3.075 \\
-\end{longtable}
-
-\textbf{Interpretasi:}
-
-Tabel Mean Sel dan Mean Marginal menunjukkan nilai rata-rata CTR
-berdasarkan kombinasi format iklan dan platform yang digunakan, yaitu
-Instagram, TikTok, dan YouTube. Mean format menggambarkan rata-rata CTR
-setiap format iklan, sedangkan mean platform menunjukkan rata-rata CTR
-berdasarkan masing-masing platform. Baris terakhir menunjukkan rata-rata
-keseluruhan (\emph{grand mean}). Perbedaan nilai rata-rata tersebut
-memberikan gambaran mengenai variasi performa iklan pada setiap
-kombinasi format dan platform. Hasil ini menjadi dasar untuk memahami
-pola data sebelum dilakukan pengujian Two-Way ANOVA guna mengetahui
-apakah perbedaan rata-rata tersebut signifikan secara statistik.
+\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-4_files/figure-pdf/unnamed-chunk-3-1.pdf}}
 
 \subsection{Distribusi F}\label{distribusi-f}
 
@@ -7424,7 +7373,9 @@ untuk menghasilkan kembali output pada RStudio.
 
 \bookmarksetup{startatroot}
 
-\chapter{Konsep Desain Faktorial}\label{konsep-desain-faktorial}
+\chapter{Two-Way ANOVA}\label{two-way-anova}
+
+\section{Konsep Desain Faktorial}\label{konsep-desain-faktorial}
 
 Faktor A adalah format iklan dengan dua taraf, sedangkan faktor B adalah
 platform dengan tiga taraf. Setiap kombinasi taraf disebut sel. Lima

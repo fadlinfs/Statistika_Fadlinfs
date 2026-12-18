@@ -1,5 +1,6 @@
-## Konsep Desain Faktorial
+## Two-Way ANOVA
 
+## Konsep Desain Faktorial
 Faktor A adalah format iklan dengan dua taraf, sedangkan faktor B adalah platform dengan tiga taraf. Setiap kombinasi taraf disebut sel. Lima kampanye pada setiap sel menjadi replikasi, sehingga terdapat 2 × 3 × 5 = 30 observasi.
 
 ```{r}

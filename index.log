@@ -1,11 +1,11 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.12.4)  18 DEC 2026 21:55
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.12.18)  18 DEC 2026 22:48
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
 **index.tex
 (./index.tex
 LaTeX2e <2026-11-01>
-L3 programming layer <2026-11-26>
+L3 programming layer <2026-12-08>
 (c:/ProgramData/TinyTeX/texmf-dist/tex/latex/base/book.cls
 Document Class: book 2026-06-04 v1.4n Standard LaTeX document class
 (c:/ProgramData/TinyTeX/texmf-dist/tex/latex/base/bk10.clo
@@ -115,9 +115,9 @@ LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
 )) (c:/ProgramData/TinyTeX/texmf-dist/tex/generic/iftex/iftex.sty
 Package: iftex 2026/11/17 v1.0h TeX engine tests
 ) (c:/ProgramData/TinyTeX/texmf-dist/tex/latex/unicode-math/unicode-math.sty (c:/ProgramData/TinyTeX/texmf-dist/tex/latex/l3kernel/expl3.sty
-Package: expl3 2026-11-26 L3 programming layer (loader) 
+Package: expl3 2026-12-08 L3 programming layer (loader) 
 (c:/ProgramData/TinyTeX/texmf-dist/tex/latex/l3kernel/l3backend-xetex.def
-File: l3backend-xetex.def 2026-11-26 L3 backend support: XeTeX
+File: l3backend-xetex.def 2026-12-08 L3 backend support: XeTeX
 \g__graphics_track_int=\count294
 \g__pdfannot_backend_int=\count295
 \g__pdfannot_backend_link_int=\count296
@@ -979,10 +979,10 @@ it was not a recognized image format.
 
  
 Here is how much of TeX's memory you used:
- 22296 strings out of 469500
- 412011 string characters out of 5457130
- 1003857 words of memory out of 5000000
- 51314 multiletter control sequences out of 15000+600000
+ 22290 strings out of 469478
+ 411734 string characters out of 5458989
+ 1004458 words of memory out of 5000000
+ 51334 multiletter control sequences out of 15000+600000
  629125 words of font info for 47 fonts, out of 8000000 for 9000
  36 hyphenation exceptions out of 8191
  90i,1n,114p,1002b,320s stack positions out of 10000i,1000n,20000p,200000b,200000s

@@ -8,7 +8,7 @@
 
 <meta name="description" content="Deskripsi singkat tentang buku">
 
-<title>5&nbsp; Konsep Desain Faktorial – Praktikum Statistik</title>
+<title>5&nbsp; Two-Way ANOVA – Praktikum Statistik</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -128,7 +128,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alihkan bilah sisi" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Jalur"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/bab-5.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Konsep Desain Faktorial</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Jalur"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/bab-5.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Two-Way ANOVA</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Mencari" onclick="window.quartoOpenSearch();">
@@ -185,13 +185,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/bab-4.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Masalah Uji Berganda</span></span></a>
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Uji F dan One-Way ANOVA</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/bab-5.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Konsep Desain Faktorial</span></span></a>
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Two-Way ANOVA</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -210,13 +210,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">Daftar Isi</h2>
    
   <ul>
-  <li><a href="#efek-utama-dan-efek-interaksi" id="toc-efek-utama-dan-efek-interaksi" class="nav-link active" data-scroll-target="#efek-utama-dan-efek-interaksi"><span class="header-section-number">5.1</span> Efek Utama dan Efek Interaksi</a>
+  <li><a href="#konsep-desain-faktorial" id="toc-konsep-desain-faktorial" class="nav-link active" data-scroll-target="#konsep-desain-faktorial"><span class="header-section-number">5.1</span> Konsep Desain Faktorial</a></li>
+  <li><a href="#efek-utama-dan-efek-interaksi" id="toc-efek-utama-dan-efek-interaksi" class="nav-link" data-scroll-target="#efek-utama-dan-efek-interaksi"><span class="header-section-number">5.2</span> Efek Utama dan Efek Interaksi</a>
   <ul class="collapse">
-  <li><a href="#tabel-mean-sel-dan-mean-marginal" id="toc-tabel-mean-sel-dan-mean-marginal" class="nav-link" data-scroll-target="#tabel-mean-sel-dan-mean-marginal"><span class="header-section-number">5.1.1</span> Tabel mean sel dan mean marginal</a></li>
-  <li><a href="#plot-interaksi" id="toc-plot-interaksi" class="nav-link" data-scroll-target="#plot-interaksi"><span class="header-section-number">5.1.2</span> Plot interaksi</a></li>
-  <li><a href="#empat-pola-khas" id="toc-empat-pola-khas" class="nav-link" data-scroll-target="#empat-pola-khas"><span class="header-section-number">5.1.3</span> Empat pola khas</a></li>
+  <li><a href="#tabel-mean-sel-dan-mean-marginal" id="toc-tabel-mean-sel-dan-mean-marginal" class="nav-link" data-scroll-target="#tabel-mean-sel-dan-mean-marginal"><span class="header-section-number">5.2.1</span> Tabel mean sel dan mean marginal</a></li>
+  <li><a href="#plot-interaksi" id="toc-plot-interaksi" class="nav-link" data-scroll-target="#plot-interaksi"><span class="header-section-number">5.2.2</span> Plot interaksi</a></li>
+  <li><a href="#empat-pola-khas" id="toc-empat-pola-khas" class="nav-link" data-scroll-target="#empat-pola-khas"><span class="header-section-number">5.2.3</span> Empat pola khas</a></li>
   </ul></li>
-  <li><a href="#model-dan-dekomposisi-variasi" id="toc-model-dan-dekomposisi-variasi" class="nav-link" data-scroll-target="#model-dan-dekomposisi-variasi"><span class="header-section-number">5.2</span> Model dan Dekomposisi Variasi</a></li>
+  <li><a href="#model-dan-dekomposisi-variasi" id="toc-model-dan-dekomposisi-variasi" class="nav-link" data-scroll-target="#model-dan-dekomposisi-variasi"><span class="header-section-number">5.3</span> Model dan Dekomposisi Variasi</a></li>
   <li><a href="#tabel-two-way-anova" id="toc-tabel-two-way-anova" class="nav-link" data-scroll-target="#tabel-two-way-anova"><span class="header-section-number">6</span> Tabel Two-Way ANOVA</a>
   <ul class="collapse">
   <li><a href="#perhitungan-manual" id="toc-perhitungan-manual" class="nav-link" data-scroll-target="#perhitungan-manual"><span class="header-section-number">6.0.1</span> Perhitungan manual</a></li>
@@ -268,7 +269,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Konsep Desain Faktorial</span></h1>
+<h1 class="title"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Two-Way ANOVA</span></h1>
 </div>
 
 
@@ -285,6 +286,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
+<section id="konsep-desain-faktorial" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="konsep-desain-faktorial"><span class="header-section-number">5.1</span> Konsep Desain Faktorial</h2>
 <p>Faktor A adalah format iklan dengan dua taraf, sedangkan faktor B adalah platform dengan tiga taraf. Setiap kombinasi taraf disebut sel. Lima kampanye pada setiap sel menjadi replikasi, sehingga terdapat 2 × 3 × 5 = 30 observasi.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1301</span>)</span>
@@ -334,8 +337,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p><strong>Interpretasi:</strong> Data terdiri dari 30 observasi. Tabel frekuensi menunjukkan setiap kombinasi format dan platform memiliki lima kampanye. Dengan demikian, desain faktorial ini seimbang karena jumlah observasi pada setiap sel sama.</p>
-<section id="efek-utama-dan-efek-interaksi" class="level2" data-number="5.1">
-<h2 data-number="5.1" class="anchored" data-anchor-id="efek-utama-dan-efek-interaksi"><span class="header-section-number">5.1</span> Efek Utama dan Efek Interaksi</h2>
+</section>
+<section id="efek-utama-dan-efek-interaksi" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="efek-utama-dan-efek-interaksi"><span class="header-section-number">5.2</span> Efek Utama dan Efek Interaksi</h2>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>tab_mean <span class="ot">&lt;-</span> <span class="fu">with</span>(</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  iklan,</span>
@@ -399,8 +403,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <p><strong>Interpretasi:</strong></p>
 <p>Tabel Two-Way ANOVA digunakan untuk mengetahui apakah format iklan (Banner dan Video) serta platform media sosial (Instagram, TikTok, dan YouTube) memiliki pengaruh terhadap Click-Through Rate (CTR). Pengujian dilakukan untuk melihat pengaruh masing-masing faktor serta interaksi antara format iklan dan platform. Nilai p-value digunakan sebagai dasar pengambilan keputusan dengan taraf signifikansi 5%. Apabila nilai p-value lebih kecil dari 0,05, maka terdapat pengaruh yang signifikan secara statistik. Hasil pengujian ini membantu mengetahui kombinasi format iklan dan platform yang memiliki perbedaan CTR.</p>
-<section id="tabel-mean-sel-dan-mean-marginal" class="level3" data-number="5.1.1">
-<h3 data-number="5.1.1" class="anchored" data-anchor-id="tabel-mean-sel-dan-mean-marginal"><span class="header-section-number">5.1.1</span> Tabel mean sel dan mean marginal</h3>
+<section id="tabel-mean-sel-dan-mean-marginal" class="level3" data-number="5.2.1">
+<h3 data-number="5.2.1" class="anchored" data-anchor-id="tabel-mean-sel-dan-mean-marginal"><span class="header-section-number">5.2.1</span> Tabel mean sel dan mean marginal</h3>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>tab_mean <span class="ot">&lt;-</span> <span class="fu">tapply</span>(</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  iklan<span class="sc">$</span>ctr,</span>
@@ -462,8 +466,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <p><strong>Interpretasi:</strong> Mean marginal format menunjukkan rata-rata CTR Video lebih tinggi daripada Gambar. Namun, selisih Video dan Gambar tidak sama pada setiap platform. Selisihnya sekitar 0,276 pada Instagram, 1,830 pada TikTok, dan 0,904 pada YouTube. Perbedaan selisih ini merupakan indikasi adanya interaksi antara format dan platform.</p>
 </section>
-<section id="plot-interaksi" class="level3" data-number="5.1.2">
-<h3 data-number="5.1.2" class="anchored" data-anchor-id="plot-interaksi"><span class="header-section-number">5.1.2</span> Plot interaksi</h3>
+<section id="plot-interaksi" class="level3" data-number="5.2.2">
+<h3 data-number="5.2.2" class="anchored" data-anchor-id="plot-interaksi"><span class="header-section-number">5.2.2</span> Plot interaksi</h3>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">interaction.plot</span>(</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">x.factor =</span> iklan<span class="sc">$</span>platform,</span>
@@ -488,8 +492,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <p><strong>Interpretasi:</strong> Garis pada plot tidak sejajar. Jarak antara Video dan Gambar paling besar pada TikTok dan lebih kecil pada Instagram. Pola ini memperlihatkan bahwa pengaruh format iklan bergantung pada platform yang digunakan, sehingga terdapat indikasi interaksi.</p>
 </section>
-<section id="empat-pola-khas" class="level3" data-number="5.1.3">
-<h3 data-number="5.1.3" class="anchored" data-anchor-id="empat-pola-khas"><span class="header-section-number">5.1.3</span> Empat pola khas</h3>
+<section id="empat-pola-khas" class="level3" data-number="5.2.3">
+<h3 data-number="5.2.3" class="anchored" data-anchor-id="empat-pola-khas"><span class="header-section-number">5.2.3</span> Empat pola khas</h3>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>pola <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Hanya efek utama A"</span> <span class="ot">=</span> <span class="fu">rbind</span>(<span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">5</span>, <span class="dv">5</span>), <span class="fu">c</span>(<span class="dv">8</span>, <span class="dv">8</span>, <span class="dv">8</span>)),</span>
@@ -536,8 +540,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>Interpretasi:</strong> Garis sejajar menggambarkan tidak adanya interaksi, sedangkan garis yang tidak sejajar menunjukkan adanya interaksi. Pada pola bersilangan, rata-rata marginal kedua taraf faktor A dapat terlihat sama, walaupun pengaruh A sebenarnya berubah arah pada taraf faktor B yang berbeda. Oleh karena itu, interaksi harus diperiksa terlebih dahulu.</p>
 </section>
 </section>
-<section id="model-dan-dekomposisi-variasi" class="level2" data-number="5.2">
-<h2 data-number="5.2" class="anchored" data-anchor-id="model-dan-dekomposisi-variasi"><span class="header-section-number">5.2</span> Model dan Dekomposisi Variasi</h2>
+<section id="model-dan-dekomposisi-variasi" class="level2" data-number="5.3">
+<h2 data-number="5.3" class="anchored" data-anchor-id="model-dan-dekomposisi-variasi"><span class="header-section-number">5.3</span> Model dan Dekomposisi Variasi</h2>
 <p>Model Two-Way ANOVA dapat dituliskan sebagai:</p>
 <p>[ y_{ijk} = + <em>i + <em>j + ()</em>{ij} + </em>{ijk} ]</p>
 <p>Hipotesis yang diuji meliputi efek utama A, efek utama B, dan interaksi A × B. Untuk setiap efek, hipotesis nol menyatakan tidak terdapat pengaruh, sedangkan hipotesis alternatif menyatakan setidaknya terdapat satu taraf yang berbeda atau terdapat interaksi.</p>
@@ -2181,8 +2185,8 @@ document.querySelectorAll('a[href^="http://"], a[href^="https://"]').forEach((li
   </script>
 <nav class="page-navigation" aria-label="Halaman">
   <div class="nav-page nav-page-previous">
-      <a href="../chapters/bab-4.html" class="pagination-link" aria-label="Masalah Uji Berganda">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Masalah Uji Berganda</span></span>
+      <a href="../chapters/bab-4.html" class="pagination-link" aria-label="Uji F dan One-Way ANOVA">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Uji F dan One-Way ANOVA</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
