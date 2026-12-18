@@ -5398,6 +5398,80 @@ bersamaan karena tingkat kesalahan Tipe I keseluruhan lebih terkendali.
 \section{Uji F: Membandingkan Dua
 Varians}\label{uji-f-membandingkan-dua-varians}
 
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{iklan }\OtherTok{\textless{}{-}} \FunctionTok{expand.grid}\NormalTok{(}
+  \AttributeTok{format =} \FunctionTok{c}\NormalTok{(}\StringTok{"Gambar"}\NormalTok{, }\StringTok{"Video"}\NormalTok{),}
+  \AttributeTok{platform =} \FunctionTok{c}\NormalTok{(}\StringTok{"Instagram"}\NormalTok{, }\StringTok{"TikTok"}\NormalTok{, }\StringTok{"YouTube"}\NormalTok{),}
+  \AttributeTok{ulangan =} \DecValTok{1}\SpecialCharTok{:}\DecValTok{10}
+\NormalTok{)}
+
+\NormalTok{iklan}\SpecialCharTok{$}\NormalTok{ctr }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}
+  \FloatTok{2.1}\NormalTok{, }\FloatTok{2.3}\NormalTok{, }\FloatTok{2.4}\NormalTok{, }\FloatTok{2.2}\NormalTok{, }\FloatTok{2.5}\NormalTok{, }\FloatTok{2.3}\NormalTok{, }\FloatTok{2.6}\NormalTok{, }\FloatTok{2.4}\NormalTok{, }\FloatTok{2.2}\NormalTok{, }\FloatTok{2.5}\NormalTok{,}
+  \FloatTok{3.1}\NormalTok{, }\FloatTok{3.3}\NormalTok{, }\FloatTok{3.2}\NormalTok{, }\FloatTok{3.4}\NormalTok{, }\FloatTok{3.5}\NormalTok{, }\FloatTok{3.2}\NormalTok{, }\FloatTok{3.6}\NormalTok{, }\FloatTok{3.4}\NormalTok{, }\FloatTok{3.3}\NormalTok{, }\FloatTok{3.5}\NormalTok{,}
+  \FloatTok{2.8}\NormalTok{, }\FloatTok{2.9}\NormalTok{, }\FloatTok{3.0}\NormalTok{, }\FloatTok{2.7}\NormalTok{, }\FloatTok{3.1}\NormalTok{, }\FloatTok{2.9}\NormalTok{, }\FloatTok{3.2}\NormalTok{, }\FloatTok{3.0}\NormalTok{, }\FloatTok{2.8}\NormalTok{, }\FloatTok{3.1}\NormalTok{,}
+  \FloatTok{3.5}\NormalTok{, }\FloatTok{3.6}\NormalTok{, }\FloatTok{3.8}\NormalTok{, }\FloatTok{3.7}\NormalTok{, }\FloatTok{3.9}\NormalTok{, }\FloatTok{3.6}\NormalTok{, }\FloatTok{3.8}\NormalTok{, }\FloatTok{3.7}\NormalTok{, }\FloatTok{3.5}\NormalTok{, }\FloatTok{3.9}\NormalTok{,}
+  \FloatTok{2.5}\NormalTok{, }\FloatTok{2.6}\NormalTok{, }\FloatTok{2.8}\NormalTok{, }\FloatTok{2.7}\NormalTok{, }\FloatTok{2.9}\NormalTok{, }\FloatTok{2.6}\NormalTok{, }\FloatTok{2.8}\NormalTok{, }\FloatTok{2.7}\NormalTok{, }\FloatTok{2.5}\NormalTok{, }\FloatTok{2.9}\NormalTok{,}
+  \FloatTok{3.2}\NormalTok{, }\FloatTok{3.4}\NormalTok{, }\FloatTok{3.3}\NormalTok{, }\FloatTok{3.5}\NormalTok{, }\FloatTok{3.6}\NormalTok{, }\FloatTok{3.3}\NormalTok{, }\FloatTok{3.5}\NormalTok{, }\FloatTok{3.4}\NormalTok{, }\FloatTok{3.2}\NormalTok{, }\FloatTok{3.6}
+\NormalTok{)}
+
+\NormalTok{tab\_mean }\OtherTok{\textless{}{-}} \FunctionTok{with}\NormalTok{(}
+\NormalTok{  iklan,}
+  \FunctionTok{tapply}\NormalTok{(ctr, }\FunctionTok{list}\NormalTok{(format, platform), mean)}
+\NormalTok{)}
+
+\NormalTok{mean\_format }\OtherTok{\textless{}{-}} \FunctionTok{rowMeans}\NormalTok{(tab\_mean)}
+\NormalTok{mean\_platform }\OtherTok{\textless{}{-}} \FunctionTok{colMeans}\NormalTok{(tab\_mean)}
+
+\NormalTok{tab\_lengkap }\OtherTok{\textless{}{-}} \FunctionTok{cbind}\NormalTok{(}
+\NormalTok{  tab\_mean,}
+  \AttributeTok{Mean\_format =}\NormalTok{ mean\_format}
+\NormalTok{)}
+
+\NormalTok{tab\_lengkap }\OtherTok{\textless{}{-}} \FunctionTok{rbind}\NormalTok{(}
+\NormalTok{  tab\_lengkap,}
+  \AttributeTok{Mean\_platform =} \FunctionTok{c}\NormalTok{(mean\_platform, }\FunctionTok{mean}\NormalTok{(iklan}\SpecialCharTok{$}\NormalTok{ctr))}
+\NormalTok{)}
+
+\NormalTok{knitr}\SpecialCharTok{::}\FunctionTok{kable}\NormalTok{(}
+  \FunctionTok{round}\NormalTok{(tab\_lengkap, }\DecValTok{3}\NormalTok{),}
+  \AttributeTok{caption =} \StringTok{"Tabel Mean Sel dan Mean Marginal"}\NormalTok{,}
+  \AttributeTok{col.names =} \FunctionTok{c}\NormalTok{(}\StringTok{"Instagram"}\NormalTok{, }\StringTok{"TikTok"}\NormalTok{, }\StringTok{"YouTube"}\NormalTok{, }\StringTok{"Mean Format"}\NormalTok{),}
+  \AttributeTok{align =} \StringTok{"c"}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{longtable}[]{@{}lcccc@{}}
+\caption{Tabel Mean Sel dan Mean Marginal}\tabularnewline
+\toprule\noalign{}
+& Instagram & TikTok & YouTube & Mean Format \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+& Instagram & TikTok & YouTube & Mean Format \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Gambar & 3.05 & 3.10 & 3.070 & 3.073 \\
+Video & 3.07 & 3.08 & 3.080 & 3.077 \\
+Mean\_platform & 3.06 & 3.09 & 3.075 & 3.075 \\
+\end{longtable}
+
+\textbf{Interpretasi:}
+
+Tabel Mean Sel dan Mean Marginal menunjukkan nilai rata-rata CTR
+berdasarkan kombinasi format iklan dan platform yang digunakan, yaitu
+Instagram, TikTok, dan YouTube. Mean format menggambarkan rata-rata CTR
+setiap format iklan, sedangkan mean platform menunjukkan rata-rata CTR
+berdasarkan masing-masing platform. Baris terakhir menunjukkan rata-rata
+keseluruhan (\emph{grand mean}). Perbedaan nilai rata-rata tersebut
+memberikan gambaran mengenai variasi performa iklan pada setiap
+kombinasi format dan platform. Hasil ini menjadi dasar untuk memahami
+pola data sebelum dilakukan pengujian Two-Way ANOVA guna mengetahui
+apakah perbedaan rata-rata tersebut signifikan secara statistik.
+
 \subsection{Distribusi F}\label{distribusi-f}
 
 Distribusi F digunakan untuk menganalisis rasio dua varians sampel.
@@ -5428,7 +5502,7 @@ Nilai distribusi F selalu positif dan memiliki bentuk menceng ke kanan.
 \end{Highlighting}
 \end{Shaded}
 
-\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-4_files/figure-pdf/unnamed-chunk-3-1.pdf}}
+\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-4_files/figure-pdf/unnamed-chunk-4-1.pdf}}
 
 \textbf{Interpretasi:} Grafik menunjukkan beberapa bentuk distribusi F
 dengan derajat bebas berbeda. Distribusi F hanya memiliki nilai positif
@@ -5532,6 +5606,44 @@ normalitas perlu diperhatikan.
 
 \section{Logika One-Way ANOVA}\label{logika-one-way-anova}
 
+One-Way ANOVA merupakan metode statistik yang digunakan untuk menguji
+apakah terdapat perbedaan rata-rata antara tiga kelompok atau lebih
+berdasarkan satu faktor. Pengujian ini dilakukan dengan membandingkan
+variasi antarkelompok (\emph{between-group variation}) dan variasi dalam
+kelompok (\emph{within-group variation}).
+
+Logika utama One-Way ANOVA adalah bahwa perbedaan rata-rata
+antarkelompok perlu dibandingkan dengan tingkat penyebaran data di dalam
+masing-masing kelompok. Apabila variasi antarkelompok jauh lebih besar
+daripada variasi dalam kelompok, terdapat indikasi bahwa rata-rata
+kelompok tidak seluruhnya sama.
+
+Dalam pengujian ini, perbandingan kedua variasi dinyatakan melalui
+statistik F. Nilai F digunakan sebagai dasar untuk mengevaluasi
+hipotesis mengenai kesamaan rata-rata kelompok.
+
+Secara umum, tahapan logika One-Way ANOVA meliputi:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Menentukan kelompok yang akan dibandingkan berdasarkan satu faktor.
+\item
+  Menghitung rata-rata setiap kelompok.
+\item
+  Mengukur variasi antarkelompok dan dalam kelompok.
+\item
+  Menghitung nilai statistik F.
+\item
+  Menentukan keputusan pengujian berdasarkan nilai signifikansi.
+\end{enumerate}
+
+Melalui tahapan tersebut, One-Way ANOVA membantu menentukan apakah
+perbedaan rata-rata yang terlihat pada beberapa kelompok cukup kuat
+secara statistik atau hanya merupakan variasi yang terjadi secara alami
+dalam sampel.
+
 \subsection{Hipotesis One-Way ANOVA}\label{hipotesis-one-way-anova}
 
 One-Way ANOVA digunakan untuk membandingkan rata-rata dari tiga kelompok
@@ -5599,7 +5711,7 @@ Kelompok}\label{perbandingan-variasi-antarkelompok-dan-dalam-kelompok}
 \end{Highlighting}
 \end{Shaded}
 
-\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-4_files/figure-pdf/unnamed-chunk-8-1.pdf}}
+\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-4_files/figure-pdf/unnamed-chunk-9-1.pdf}}
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -5652,6 +5764,18 @@ sama.
 \bookmarksetup{startatroot}
 
 \chapter{Dekomposisi Variasi}\label{dekomposisi-variasi}
+
+Dekomposisi variasi merupakan proses pembagian variasi total data
+menjadi beberapa komponen berdasarkan sumber variasinya. Dalam ANOVA,
+konsep ini digunakan untuk mengetahui seberapa besar variasi yang
+disebabkan oleh perbedaan rata-rata antarkelompok dan seberapa besar
+variasi yang terjadi di dalam masing-masing kelompok.
+
+Dekomposisi variasi menjadi dasar dalam pengujian One-Way ANOVA karena
+membantu menjelaskan bagaimana perbedaan rata-rata kelompok dibandingkan
+dengan penyebaran data di dalam kelompok. Hasil pembagian variasi
+tersebut digunakan untuk memperoleh nilai statistik F sebagai dasar
+pengambilan keputusan dalam pengujian hipotesis.
 
 \section{Rumus Dekomposisi Variasi}\label{rumus-dekomposisi-variasi}
 
@@ -5944,7 +6068,7 @@ Hasil ini sejalan dengan perhitungan manual.
 \end{Highlighting}
 \end{Shaded}
 
-\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-4_files/figure-pdf/unnamed-chunk-16-1.pdf}}
+\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-4_files/figure-pdf/unnamed-chunk-17-1.pdf}}
 
 \textbf{Interpretasi:} Garis F hitung menunjukkan posisi statistik
 pengujian pada distribusi F, sedangkan garis putus-putus menunjukkan
@@ -6034,7 +6158,7 @@ diperhatikan:
 \end{Highlighting}
 \end{Shaded}
 
-\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-4_files/figure-pdf/unnamed-chunk-18-1.pdf}}
+\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-4_files/figure-pdf/unnamed-chunk-19-1.pdf}}
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -6210,7 +6334,7 @@ Metode Proyek memiliki rata-rata skor tertinggi.
 \end{Highlighting}
 \end{Shaded}
 
-\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-4_files/figure-pdf/unnamed-chunk-25-1.pdf}}
+\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-4_files/figure-pdf/unnamed-chunk-26-1.pdf}}
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -6318,7 +6442,7 @@ sedangkan rata-rata terendah terdapat pada kelompok horsebean.
 \end{Highlighting}
 \end{Shaded}
 
-\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-4_files/figure-pdf/unnamed-chunk-27-1.pdf}}
+\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-4_files/figure-pdf/unnamed-chunk-28-1.pdf}}
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -6424,7 +6548,7 @@ Asumsi}\label{langkah-3-pemeriksaan-asumsi}
 \end{Highlighting}
 \end{Shaded}
 
-\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-4_files/figure-pdf/unnamed-chunk-30-1.pdf}}
+\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-4_files/figure-pdf/unnamed-chunk-31-1.pdf}}
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -6552,7 +6676,7 @@ perbedaan berat yang signifikan satu sama lain.
 \end{Highlighting}
 \end{Shaded}
 
-\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-4_files/figure-pdf/unnamed-chunk-34-1.pdf}}
+\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-4_files/figure-pdf/unnamed-chunk-35-1.pdf}}
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -6596,6 +6720,63 @@ kelompok yang berbeda. Uji lanjut diperlukan untuk mengetahui pasangan
 kelompok mana yang memiliki perbedaan signifikan.
 
 \section{Latihan Mandiri}\label{latihan-mandiri-4}
+
+\subsection{Tugas 1: Analisis Deskriptif dan Visualisasi
+Dataset}\label{tugas-1-analisis-deskriptif-dan-visualisasi-dataset}
+
+tapply( PlantGrowth\(weight,
+  PlantGrowth\)group, function(v) \{ round( c( n = length(v), rata\_rata
+= mean(v), median = median(v), standar\_deviasi = sd(v) ), 3 ) \} )
+
+boxplot( weight \textasciitilde{} group, data = PlantGrowth, col =
+c(``\#4C72B0'', ``\#DD8452'', ``\#55A868''), main = ``Perbandingan Berat
+Tanaman'', xlab = ``Kelompok Perlakuan'', ylab = ``Berat Kering
+Tanaman'' )
+
+\textbf{Interpretasi:}
+
+Kelompok \texttt{trt2} memiliki rata-rata berat tanaman tertinggi
+sebesar 5,526, sedangkan kelompok \texttt{trt1} memiliki rata-rata
+terendah sebesar 4,661. Kelompok \texttt{trt1} juga memiliki standar
+deviasi terbesar, yang menunjukkan penyebaran data lebih tinggi
+dibandingkan kelompok lainnya.
+
+Berdasarkan boxplot, distribusi berat tanaman pada ketiga kelompok
+menunjukkan perbedaan. Hasil ini memberikan gambaran awal bahwa jenis
+perlakuan mungkin berpengaruh terhadap berat tanaman.
+
+\subsection{Tugas 2: Pengujian One-Way ANOVA dan Uji
+Lanjut}\label{tugas-2-pengujian-one-way-anova-dan-uji-lanjut}
+
+model\_plant \textless- aov(weight \textasciitilde{} group, data =
+PlantGrowth)
+
+summary(model\_plant)
+
+shapiro.test(residuals(model\_plant))
+
+bartlett.test(weight \textasciitilde{} group, data = PlantGrowth)
+
+TukeyHSD(model\_plant)
+
+\textbf{Interpretasi:}
+
+Hasil One-Way ANOVA menunjukkan nilai F sebesar 4,846 dengan
+\emph{p-value} 0,01591. Karena \emph{p-value} lebih kecil dari 0,05,
+maka (H\_0) ditolak. Artinya, terdapat perbedaan rata-rata berat tanaman
+yang signifikan pada setidaknya satu kelompok.
+
+Hasil uji Shapiro-Wilk menghasilkan \emph{p-value} sebesar 0,4379,
+sedangkan uji Bartlett menghasilkan \emph{p-value} sebesar 0,2371. Kedua
+nilai tersebut lebih besar dari 0,05, sehingga tidak terdapat bukti yang
+cukup untuk menyatakan bahwa asumsi normalitas residual dan homogenitas
+varians dilanggar.
+
+Berdasarkan uji lanjut Tukey HSD, pasangan kelompok \texttt{trt1} dan
+\texttt{trt2} menunjukkan perbedaan yang signifikan dengan
+\emph{p-value} sebesar 0,0120. Sementara itu, pasangan \texttt{ctrl} dan
+\texttt{trt1} serta \texttt{ctrl} dan \texttt{trt2} tidak menunjukkan
+perbedaan yang signifikan.
 
 \subsection{\texorpdfstring{Latihan Utama: Dataset
 \texttt{PlantGrowth}}{Latihan Utama: Dataset PlantGrowth}}\label{latihan-utama-dataset-plantgrowth}
@@ -6657,7 +6838,7 @@ kelompok trt1 memiliki rata-rata terendah.
 \end{Highlighting}
 \end{Shaded}
 
-\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-4_files/figure-pdf/unnamed-chunk-36-1.pdf}}
+\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-4_files/figure-pdf/unnamed-chunk-37-1.pdf}}
 
 \textbf{Interpretasi:} Boxplot digunakan untuk membandingkan distribusi
 berat kering tanaman pada ketiga kelompok. Grafik memperlihatkan
@@ -6843,7 +7024,7 @@ asumsi kesamaan varians pada ANOVA klasik perlu diperhatikan.
 \end{Highlighting}
 \end{Shaded}
 
-\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-4_files/figure-pdf/unnamed-chunk-42-1.pdf}}
+\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-4_files/figure-pdf/unnamed-chunk-43-1.pdf}}
 
 \begin{Shaded}
 \begin{Highlighting}[]

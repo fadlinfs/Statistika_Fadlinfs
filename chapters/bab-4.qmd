@@ -50,53 +50,24 @@ round(rowMeans(hasil), 3)
 
 ## Uji F: Membandingkan Dua Varians
 
+**Uji F** adalah uji statistik yang membandingkan rasio dua varians ($F = s_1^2 / s_2^2$) untuk mengetahui apakah tingkat penyebaran data antara dua kelompok sama (homogen) atau berbeda secara signifikan.
+
 ```{r}
-tab_mean <- with(
-  iklan,
-  tapply(
-    ctr,
-    list(format, platform),
-    mean
-  )
-)
+df1 <- 9; df2 <- 9
+f_crit <- qf(0.95, df1, df2)
+f_hit  <- 4.05
 
-mean_format <- rowMeans(tab_mean)
-
-mean_platform <- colMeans(tab_mean)
-
-tab_lengkap <- cbind(
-  tab_mean,
-  Mean_format = mean_format
-)
-
-tab_lengkap <- rbind(
-  tab_lengkap,
-  Mean_platform = c(
-    mean_platform,
-    mean(iklan$ctr)
-  )
-)
-
-knitr::kable(
-  round(tab_lengkap, 3),
-  caption = "Tabel Mean Sel dan Mean Marginal",
-  col.names = c(
-    "Instagram",
-    "TikTok",
-    "YouTube",
-    "Mean Format"
-  ),
-  align = "c"
-)
-
-**Interpretasi:**
-
-Tabel Mean Sel dan Mean Marginal menunjukkan nilai rata-rata CTR berdasarkan kombinasi format iklan dan platform yang digunakan, yaitu Instagram, TikTok, dan YouTube. Mean format menggambarkan rata-rata CTR setiap format iklan, sedangkan mean platform menunjukkan rata-rata CTR berdasarkan masing-masing platform. Baris terakhir menunjukkan rata-rata keseluruhan (*grand mean*). Perbedaan nilai rata-rata tersebut memberikan gambaran mengenai variasi performa iklan pada setiap kombinasi format dan platform. Hasil ini menjadi dasar untuk memahami pola data sebelum dilakukan pengujian Two-Way ANOVA guna mengetahui apakah perbedaan rata-rata tersebut signifikan secara statistik.
+curve(df(x, df1, df2), from = 0, to = 5, lwd = 2, col = "steelblue",
+      main = "Kurva Distribusi Uji F", xlab = "Nilai F", ylab = "Density")
+abline(v = f_crit, col = "red", lty = 2, lwd = 2)
+abline(v = f_hit, col = "seagreen", lwd = 2)
+legend("topright", legend = c("F Kritis", "F Hitung"),
+       col = c("red", "seagreen"), lty = c(2, 1), lwd = 2, bty = "n")
+```
 
 ### Distribusi F
 
 Distribusi F digunakan untuk menganalisis rasio dua varians sampel. Nilai distribusi F selalu positif dan memiliki bentuk menceng ke kanan.
-
 ```{r}
 curve(
   df(x, 2, 20),
